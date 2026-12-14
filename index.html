@@ -1,17 +1,1688 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content Viability SAS</title>
-<style>body{font-family:Arial,sans-serif;line-height:1.6;margin:0;color:#1f2328}main{max-width:760px;margin:0 auto;padding:64px 24px}h1{font-size:2.5rem}a{color:#0969da}</style>
+<title>Content Viability — PromoSiBD</title>
+<meta name="description" content="Content Viability — publish-এর আগে platform rules, copyright ও AI content check করে Green Pass / Red Alert। Web + installable app (PWA)।">
+<meta name="theme-color" content="#00a651">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Viability">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--orange:#ff6a00;--blue:#1769ff;--green:#00a651;--red:#e53935;--yellow:#f9a825;--purple:#7b1fa2;--pink:#d81b60;--teal:#00897b;--ink:#17202a;--muted:#5b6b7a;--line:#e3e9ef;--bg:#fff7ef}
+body{margin:0;font-family:"Century Gothic","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#ff6a00,#d81b60 55%,#7b1fa2);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:1120px;margin:auto;padding:0 14px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+h1{margin:4px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.05}
+.sub{margin:0;max-width:760px;line-height:1.55}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700}
+main{padding:16px 0 34px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.grid>section,.grid>aside{min-width:0;width:100%}
+.result-full{width:100%;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(60,35,0,.07)}
+.card h2{margin:0 0 4px;font-size:20px}
+.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 12px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1.5px solid #cfd9e2;border-radius:12px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:92px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}}
+.checks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:640px){.checks{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:9px;align-items:flex-start;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:600;font-size:14px;line-height:1.4}
+.check input{width:auto;margin-top:2px;accent-color:var(--orange)}
+.cat{border-left:6px solid var(--orange)}
+.cat.blue{border-left-color:var(--blue)}.cat.purple{border-left-color:var(--purple)}.cat.pink{border-left-color:var(--pink)}.cat.teal{border-left-color:var(--teal)}.cat.green{border-left-color:var(--green)}
+.btn{border:0;border-radius:999px;padding:14px 18px;font:inherit;font-weight:800;cursor:pointer}
+.btn-main{background:linear-gradient(90deg,var(--green),var(--teal));color:#fff;width:100%;font-size:17px;margin-top:16px}
+.btn-soft{background:#eef4ff;color:var(--blue)}
+.btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.result{border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:22px;background:#eef4ff;color:var(--blue)}
+.result.pass{background:#e6f7ec;color:#067a3a;border:2px solid var(--green)}
+.result.alert{background:#fdecec;color:#b71c1c;border:2px solid var(--red)}
+.result.warn{background:#fff8e1;color:#8d6e00;border:2px solid var(--yellow)}
+.status-list{display:grid;gap:9px;margin-top:12px}
+.status{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff}
+.pill{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.green{background:#e6f7ec;color:#067a3a}.pill.red{background:#fdecec;color:#b71c1c}.pill.yellow{background:#fff8e1;color:#8d6e00}
+.issues{margin:12px 0 0;padding-left:20px;line-height:1.6}
+.ps-list{display:grid;gap:12px;margin-top:12px}
+.ps-block{border:1.5px solid var(--line);border-left:7px solid var(--orange);border-radius:16px;overflow:hidden;background:#fff}
+.ps-block.cat-Image{border-left-color:#ff6a00}.ps-block.cat-Video{border-left-color:#1769ff}.ps-block.cat-Voice{border-left-color:#7b1fa2}.ps-block.cat-Music{border-left-color:#d81b60}.ps-block.cat-Writing{border-left-color:#00897b}
+.ps-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;font-weight:900}
+.cat-Image .ps-head{background:#fff1e6}.cat-Video .ps-head{background:#e8f0ff}.cat-Voice .ps-head{background:#f3e8fd}.cat-Music .ps-head{background:#fde8f1}.cat-Writing .ps-head{background:#e0f2f1}
+.ps-cols{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.ps-cols{grid-template-columns:1fr 1fr}}
+.ps-problem,.ps-solution{padding:12px 13px;line-height:1.6;font-size:14px}
+.ps-problem{background:#fff8f1;border-top:1px solid var(--line)}
+.ps-solution{background:#eef7ff;border-top:1px solid var(--line)}
+@media(min-width:640px){.ps-solution{border-left:1px solid var(--line)}}
+.ps-label{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.ps-problem .ps-label{color:#b71c1c}.ps-solution .ps-label{color:#067a3a}
+.ps-ok{background:#e6f7ec;border:1.5px solid var(--green);border-left:7px solid var(--green);border-radius:16px;padding:13px;line-height:1.6}
+.ps-ok .ps-head{padding:0 0 6px;background:transparent}
+.reco{margin-top:14px;border:2px solid var(--purple);border-radius:16px;overflow:hidden}
+.reco-head{background:linear-gradient(90deg,#7b1fa2,#d81b60);color:#fff;padding:12px 14px;font-weight:900}
+.reco-body{padding:12px 14px;background:#fdf4ff;line-height:1.65;font-size:14px}
+.reco-body ul{margin:6px 0;padding-left:20px}
+.reco a{color:var(--blue);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:#fff3e6}
+.notice{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:12px;line-height:1.6;font-size:14px}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+footer{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.filebox{border:2px dashed #ffb27a;background:#fff8f1;border-radius:14px;padding:14px}
+.platform-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+@media(min-width:700px){.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Max 2 column even on desktop (Sumon 14 Dec): 4 column was squeezed/unreadable */
+.platform-card{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;min-width:0}
+.platform-card.selected{outline:3px solid var(--orange);outline-offset:2px}
+.platform-grid.single{grid-template-columns:minmax(0,1fr)}
+.platform-head{padding:16px 18px;font-weight:900;font-size:20px;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.platform-head .pill{white-space:normal;text-align:center;font-size:14px;padding:7px 13px;line-height:1.35}
+.platform-YouTube .platform-head{background:#e53935}.platform-Facebook .platform-head{background:#1769ff}.platform-TikTok .platform-head{background:#17202a}.platform-Instagram .platform-head{background:linear-gradient(90deg,#7b1fa2,#d81b60,#ff6a00)}.platform-Bilibili .platform-head{background:#00a1d6}
+.platform-body{padding:16px 18px;line-height:1.75;font-size:16.5px;overflow-wrap:break-word}
+.platform-body ul{margin:8px 0;padding-left:22px}
+.platform-body li{margin-bottom:8px}
+.allow{font-size:19px}
+.allow{font-weight:900}.allow.green{color:#067a3a}.allow.yellow{color:#8d6e00}.allow.red{color:#b71c1c}
+.rule-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.rule-tag{background:#fff3e6;border:1px solid #ffb27a;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}
+a.rule-tag{color:#b34700;text-decoration:none;cursor:pointer}
+a.rule-tag:hover,a.rule-tag:focus{background:#ffe0bd;border-color:var(--orange);text-decoration:underline}
+.rule-blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+@media(min-width:700px){.rule-blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule-block{border:1.5px solid var(--line);border-left:7px solid var(--orange);border-radius:16px;padding:14px 16px;background:#fff;line-height:1.65;font-size:15px;scroll-margin-top:18px;overflow-wrap:break-word}
+.rule-block h3{margin:0 0 6px;font-size:17px}
+.rule-block p{margin:0 0 6px}
+.rule-block:target{border-color:var(--orange);background:#fff3e6;box-shadow:0 0 0 4px rgba(255,106,0,.35)}
+.rule-back{font-size:13px;font-weight:800;color:var(--blue)}
+pre{white-space:pre-wrap;word-break:break-word;background:#17202a;color:#e8f5e9;border-radius:14px;padding:13px;font-size:13px;line-height:1.55;max-height:320px;overflow:auto}
+
+/* Premium smart UI */
+body{background:linear-gradient(180deg,#fff7ef,#eef6ff 55%,#f3efff)}
+header{position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(24px)}}
+.card{border-radius:22px;transition:.25s;animation:rise .5s both}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(60,35,0,.14)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+button{transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.premium-hero{margin:16px auto 0;max-width:1120px;padding:0 14px}
+.logo-ph{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.logo-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#00a651,#1769ff)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border-radius:20px;padding:16px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.15);animation:rise .6s both}
+.stat b{font-size:28px;display:block}.stat span{opacity:.92;font-size:13px}
+.dropzone{margin-top:14px;border:2.5px dashed #ff6a00;background:linear-gradient(135deg,#fff,#fff3e6);border-radius:24px;padding:28px;text-align:center;cursor:pointer;transition:.2s}
+.dropzone.drag{background:#e8fff1;border-color:#00a651;transform:scale(1.01)}
+.dropzone strong{font-size:20px}
+
+/* Simple upload first (Sumon 14 Dec) */
+.simple-upload{border:2.5px solid var(--green);background:linear-gradient(180deg,#fff,#f2fff6)}
+.simple-upload h2{font-size:24px;text-align:center}
+.upload-holder{text-align:center;padding:30px 16px;cursor:pointer;border-radius:20px}
+.upload-holder.drag{background:#e8fff1;border-color:var(--green);transform:scale(1.01)}
+.upload-holder label{margin-top:0;font-size:17px;cursor:pointer}
+.go-check{font-size:21px;padding:17px 18px;letter-spacing:.02em}
+.add-new-box{text-align:center;padding:26px 16px;border:2.5px dashed var(--green);border-radius:20px;background:linear-gradient(180deg,#fff,#f2fff6)}
+.add-new-box .btn{font-size:20px;padding:15px 34px}
+.add-new-box p{margin:0 0 14px;font-weight:700}
+details.fold{margin-top:14px}
+details.fold>summary{cursor:pointer;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:13px 16px;list-style:none;box-shadow:0 8px 24px rgba(60,35,0,.07)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
+
+/* Go Check loading — FULL SCREEN, impossible to miss (Sumon 14 Dec urgent fix) */
+.go-check:disabled{opacity:1;cursor:wait;background:linear-gradient(135deg,#ff7a00,#e65100)!important;color:#fff!important}
+.go-check .spin{display:inline-block;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadingOverlay{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100vw;height:100vh;height:100dvh;background:linear-gradient(160deg,rgba(6,40,24,.96),rgba(10,25,47,.97))!important;display:none;place-items:center;z-index:2147483647!important;padding:18px;box-sizing:border-box}
+#loadingOverlay.show{display:grid!important}
+.loading-box{background:#fff;border-radius:30px;padding:36px 30px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);max-width:460px;width:100%;box-sizing:border-box;border:5px solid var(--green)}
+.huge-spinner{width:150px;height:150px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-size:64px;color:#fff;background:linear-gradient(135deg,var(--green),var(--teal) 55%,var(--blue));box-shadow:0 20px 44px rgba(0,166,81,.5);animation:logoFloat 1s ease-in-out infinite;position:relative}
+.huge-spinner:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:10px solid rgba(0,166,81,.22);border-top-color:var(--green);border-right-color:#ffb300;animation:spin .65s linear infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.06)}}
+.loading-box h3{margin:0 0 4px;font-size:42px;letter-spacing:.04em;color:#0b3d22;line-height:1.1}
+.loading-box .working-sub{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.5;font-weight:700}
+.progress-track{height:20px;border-radius:999px;background:#e3efe7;overflow:hidden;border:2px solid #bfe6cf;margin:0 0 8px}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--green),#ffb300,var(--orange));transition:width .45s ease}
+.progress-pct{font-size:22px;font-weight:900;color:var(--green);margin-bottom:14px}
+.loading-steps{text-align:left;margin:0 auto;max-width:340px;font-size:17px;font-weight:700;line-height:1.9;color:#9aa7b1}
+.loading-steps .step{opacity:.45}
+.loading-steps .step.active{opacity:1;color:#e65100}
+.loading-steps .step.done{opacity:1;color:var(--green)}
+.loading-dots{font-size:26px;letter-spacing:5px;color:var(--green);animation:logoFloat .9s ease-in-out infinite;margin-top:10px}
+
+.ai-card{border:2px solid #7b1fa2;background:linear-gradient(180deg,#fbf5ff,#fff)}
+.ai-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ai-badge{background:#7b1fa2;color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900}
+.ai-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.ai-grid{grid-template-columns:1fr 1fr 1.4fr}}
+.secure-note{background:#e6f7ec;border:1px solid #9adbb5;border-radius:13px;padding:11px 12px;line-height:1.55;font-size:14px;margin-top:10px}
+
+.locale-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 14px;color:#17202a;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.locale-bar .locale-field{flex:1 1 220px;min-width:0}
+.locale-bar label{display:block;font-weight:800;font-size:13px;margin:0 0 5px}
+.locale-bar select{width:100%;padding:10px;border:1.5px solid #cfd8dc;border-radius:11px;font-size:15px;background:#fff}
+.locale-note{flex:1 1 100%;font-size:13.5px;line-height:1.55;background:#fff8e1;border:1px solid #ffe082;border-radius:11px;padding:9px 11px}
+[dir="rtl"] .locale-bar,[dir="rtl"] main{text-align:right}
+.obs-link{color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#ff8f00;text-decoration-thickness:2px;text-underline-offset:3px}
+.obs-link:hover{color:#b34700;background:#fff3e6}
+.tool-card{border:2px solid #00897b;background:linear-gradient(180deg,#f2fffb,#fff)}
+.trends-card{border:2px solid #1769ff;background:linear-gradient(180deg,#f2f7ff,#fff)}
+#resizePreview{width:min(320px,92vw);aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:12px;display:block;margin:12px auto 4px;border:3px solid var(--line)}
+.resize-dir{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+.resize-choice{display:flex;flex-direction:column;gap:6px;min-width:0}
+.resize-dir button{width:100%;color:#fff;font-size:clamp(17px,4.5vw,22px);letter-spacing:.02em;padding:16px 8px;box-shadow:0 6px 16px rgba(23,32,42,.18);opacity:.86}
+#resizeTo916{background:linear-gradient(120deg,#ff6a00,#d81b60,#7b1fa2)}
+#resizeTo169{background:linear-gradient(120deg,#1769ff,#00897b,#00a651)}
+.resize-dir button:hover{opacity:1}
+.resize-dir button.active{outline:3px solid #17202a;outline-offset:2px;font-weight:900;opacity:1}
+.resize-platform{font-size:13px;color:var(--muted);font-weight:600;text-align:center;line-height:1.45}
+.tag-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag-chip{background:#e8f0ff;border:1.5px solid #9db9ff;color:#0b3d91;border-radius:999px;padding:7px 12px;font-weight:900;text-decoration:none;font-size:14px}
+.tag-chip:hover{background:#d3e3ff}
+.priority-note{background:#fff8e1;border:1.5px solid #ffb300;border-radius:13px;padding:11px 12px;line-height:1.6;font-size:14px;margin-top:12px}
+.trend-shortcut{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px;border-radius:13px;background:linear-gradient(120deg,#1769ff,#7b1fa2,#d81b60);color:#fff;font-weight:900;text-decoration:none;font-size:16px;box-shadow:0 6px 16px rgba(23,32,42,.18)}
+.trend-live{display:inline-block;background:#e6f7ec;border:1.5px solid #00a651;color:#006b35;border-radius:999px;padding:4px 11px;font-weight:900;font-size:13px;margin-left:8px;vertical-align:middle}
+.trend-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.trend-steps span{background:#fff;border:1.5px solid #b9d2ff;border-radius:11px;padding:9px;font-size:13.5px;font-weight:800;text-align:center;line-height:1.45}
+.trend-empty{border:2px dashed #9db9ff;background:#fff;border-radius:13px;padding:16px;text-align:center;color:#35507a;font-weight:800;line-height:1.6;margin-top:12px}
+.trend-status{border-radius:11px;padding:10px 12px;font-weight:900;line-height:1.55;margin-top:12px;background:#e8f0ff;border:1.5px solid #9db9ff;color:#0b3d91}
+.trend-status.ok{background:#e6f7ec;border-color:#00a651;color:#006b35}
+.trend-status.warn{background:#fff3e0;border-color:#ff8f00;color:#8a4b00}
+@media(max-width:560px){.trend-steps{grid-template-columns:1fr}}
+
+.credit-card{border:2px solid #7b1fa2;background:linear-gradient(135deg,#fff,#f3e8ff 55%,#e8f7ff)}
+.credit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.credit-box{border-radius:14px;padding:13px;color:#fff;box-shadow:0 6px 16px rgba(23,32,42,.16)}
+.credit-box b{font-size:24px;display:block}
+.credit-free{background:linear-gradient(120deg,#00a651,#00897b,#1769ff)}
+.credit-paid{background:linear-gradient(120deg,#ff6a00,#d81b60,#7b1fa2)}
+.credit-role{background:linear-gradient(120deg,#17202a,#35507a,#7b1fa2)}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.plan{border:2px solid #d9c8ff;background:#fff;border-radius:14px;padding:13px;line-height:1.55}
+.plan b{font-size:19px}.plan .price{font-size:25px;font-weight:900;color:#7b1fa2}
+.captcha-box{display:flex;gap:14px;align-items:center;border:2px solid #cfd8dc;background:#fff;border-radius:12px;padding:16px 20px;margin-top:10px;width:100%;max-width:none}
+.captcha-box input{width:28px;height:28px;accent-color:#1769ff;flex:0 0 auto}
+.captcha-box>div:nth-child(2){flex:1 1 auto;min-width:0}
+.google-login-wrap{position:relative;margin:10px auto 0;max-width:520px}
+.google-btn{background:linear-gradient(90deg,#4285F4,#EA4335 38%,#FBBC05 68%,#34A853);color:#fff;border:0;width:100%;margin-top:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;border-radius:999px;font-size:17px;font-weight:900;box-shadow:0 10px 26px rgba(66,133,244,.35);cursor:pointer}
+.google-btn .g-badge{background:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.google-btn .g-badge svg{width:22px;height:22px;display:block}
+#googleSignInSlot{position:absolute;inset:0;opacity:.01;overflow:hidden;border-radius:999px}
+#googleSignInSlot iframe{width:100%!important;height:100%!important}
+.ledger-list{margin:10px 0 0;padding-left:20px;line-height:1.65;font-size:14px}
+.cost-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.cost-table td,.cost-table th{border:1.5px solid #d9c8ff;padding:8px;text-align:left;background:#fff}
+
+/* Approved Content Viability logo (Sumon approved 15 Dec) — embedded once, header + loading */
+.app-logo{background-image:url("data:image/webp;base64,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");background-size:cover;background-position:center;background-repeat:no-repeat}
+.brand-row{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.brand-text{min-width:0}
+.header-logo{width:88px;height:88px;flex:0 0 auto;border-radius:24%;box-shadow:0 14px 34px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.85)}
+@media(max-width:560px){.header-logo{width:64px;height:64px}.brand-row{gap:12px}}
+.huge-spinner.app-logo{background-color:transparent;border-radius:26%;box-shadow:0 22px 48px rgba(0,166,81,.55)}
+.install-btn{display:none;background:#fff;color:#067a3a;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.install-btn.show{display:inline-block}
+</style>
 </head>
 <body>
-<main>
-<h1>Content Viability SAS</h1>
-<p>Content Viability SAS helps creators and publishers evaluate whether content is clear, useful, and ready to publish.</p>
-<p>The application supports reviewing content quality and identifying improvements before publication.</p>
-<p><a href="privacy.html">Privacy Policy</a></p>
+<header><div class="wrap">
+<div class="brand-row"><div class="app-logo header-logo" role="img" aria-label="Content Viability logo — green shield, checkmark and play button"></div><div class="brand-text">
+<div class="brand">PromoSiBD · SaaS Gateway 01</div>
+<h1 data-i18n="title">Content Viability</h1>
+<p class="sub" data-i18n-html="sub">Publish-এর আগে YouTube + Facebook rules, copyright source, writing, music, voice, image ও video check করে <b>Green Pass</b> অথবা <b>Red Alert</b> দেবে। Green হলে size/shape অনুযায়ী সব platform-এর publish plan তৈরি হবে।</p>
+</div></div>
+<div class="badges"><span class="badge">▶ YouTube</span><span class="badge">📘 Facebook</span><span class="badge">🎵 TikTok</span><span class="badge">📸 Instagram</span><span class="badge">📺 Bilibili</span><span class="badge">🟢 Green / 🔴 Red</span><button type="button" class="install-btn" id="installAppBtn">📱 App install করুন</button></div>
+
+<div class="locale-bar" id="localeBar">
+<div class="locale-field"><label for="langSelect" data-i18n="language">🌐 Language / ভাষা</label>
+<select id="langSelect"><option value="bn">🇧🇩 বাংলা (Bangla)</option><option value="en">🇬🇧 English</option><option value="hi">🇮🇳 हिन्दी (Hindi)</option><option value="ur">🇵🇰 اردو (Urdu)</option><option value="ar">العربية (Arabic)</option><option value="es">Español (Spanish)</option><option value="fr">Français (French)</option><option value="de">Deutsch (German)</option><option value="pt">Português (Portuguese)</option><option value="ru">Русский (Russian)</option><option value="zh">中文 (Chinese)</option><option value="ja">日本語 (Japanese)</option><option value="ko">한국어 (Korean)</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu (Malay)</option><option value="tr">Türkçe (Turkish)</option><option value="it">Italiano (Italian)</option><option value="nl">Nederlands (Dutch)</option><option value="pl">Polski (Polish)</option><option value="uk">Українська (Ukrainian)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="th">ไทย (Thai)</option><option value="fa">فارسی (Persian)</option><option value="ps">پښتو (Pashto)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="ml">മലയാളം (Malayalam)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ne">नेपाली (Nepali)</option><option value="si">සිංහල (Sinhala)</option><option value="my">မြန်မာ (Burmese)</option><option value="km">ខ្មែរ (Khmer)</option><option value="lo">ລາວ (Lao)</option><option value="sw">Kiswahili (Swahili)</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="am">አማርኛ (Amharic)</option><option value="fil">Filipino</option></select></div>
+<div class="locale-field"><label for="countrySelect" data-i18n="country">🌍 Country / Region</label>
+<select id="countrySelect"><option value="BD">🇧🇩 Bangladesh</option><option value="IN">🇮🇳 India</option><option value="PK">🇵🇰 Pakistan</option><option value="NP">🇳🇵 Nepal</option><option value="LK">🇱🇰 Sri Lanka</option><option value="EU">🇪🇺 European Union (EU)</option><option value="GB">🇬🇧 United Kingdom</option><option value="DE">🇩🇪 Germany</option><option value="FR">🇫🇷 France</option><option value="US">🇺🇸 United States</option><option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option><option value="NZ">🇳🇿 New Zealand</option><option value="ID">🇮🇩 Indonesia</option><option value="MY">🇲🇾 Malaysia</option><option value="SG">🇸🇬 Singapore</option><option value="AE">🇦🇪 UAE</option><option value="SA">🇸🇦 Saudi Arabia</option><option value="GLOBAL">🌐 Global / Worldwide</option></select></div>
+<div class="locale-note" id="countryRulesNote"></div>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<div class="card credit-card" id="creditCard">
+<h2>👤 Account, Google Login ও Credit</h2>
+<p class="hint">কাজ করলে credit কাটবে। <b>Free trial credit প্রতি সপ্তাহে auto refresh</b> হবে; বেশি/fast/quality কাজের জন্য <b>paid credit plan</b> থাকবে। Payment add হলে backend ledger-এ credit deposit হবে, তারপর প্রতিটি usage-এর consumption হিসাব থাকবে।</p>
+<div class="credit-grid">
+<div class="credit-box credit-free">🆓 Free credit (weekly refresh)<b id="freeCredit">100</b><span id="freeRefreshNote">প্রতি সপ্তাহে 100 credit refresh</span></div>
+<div class="credit-box credit-paid">💎 Paid credit<b id="paidCredit">0</b><span>Payment-এর পর deposit হবে</span></div>
+<div class="credit-box credit-role">🔐 Account / Role<b id="accountRole" style="font-size:19px">Guest — login হয়নি</b><span id="accountEmail">Google login করলে ledger এই account-এ থাকবে</span></div>
+</div>
+<div class="google-login-wrap"><button type="button" class="btn google-btn" id="googleLoginBtn" tabindex="-1" aria-hidden="true"><span class="g-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span><span>Google দিয়ে Login করুন</span></button><div id="googleSignInSlot" title="Google দিয়ে Login করুন"></div></div>
+<div class="captcha-box" id="captchaBox">
+<input type="checkbox" id="captchaCheck" aria-label="Captcha placeholder">
+<div><b>আমি robot নই</b><div class="small">reCAPTCHA placeholder — live site key + backend secret verify বসালে আসল captcha চলবে। এখন demo tick।</div></div>
+<div style="margin-left:auto;text-align:center;font-size:12px;color:#607d8b">reCAPTCHA<br>placeholder</div>
+</div>
+<div class="row" style="margin-top:10px">
+<div><label>Demo / agent account email (backend dev test)</label><input id="demoEmail" placeholder="নিজের Gmail লিখুন"></div>
+<div><label>&nbsp;</label><button type="button" class="btn btn-soft" id="demoLoginBtn" style="width:100%;margin-top:0">Demo login — ledger test</button></div>
+</div>
+<p class="small" style="margin-top:8px"><b>Super admin developer:</b> Sumon — mnafsarsumon@gmail.com · Nil — promosibd@gmail.com (unlimited, credit কাটবে না)। <b>Agent:</b> Akash, Moni, Mukta প্রত্যেকে নিজের Gmail দিয়ে login করবে, প্রত্যেকের আলাদা ledger।</p>
+<div class="ai-status" id="creditStatus">Google OAuth Client ID বসানো আছে — live login-এর জন্য hosting domain-এর authorized origin + backend deploy লাগবে। ততদিন demo login দিয়ে credit ledger test করা যাবে — demo credit শুধু এই browser-এ, আসল হিসাব backend database-এ থাকবে।</div>
+<table class="cost-table"><tr><th>কাজ</th><th>Credit কাটবে</th></tr>
+<tr><td>▶ Go Check</td><td><b>5</b></td></tr>
+<tr><td>🤖 AI Vision (3 frame / 5 frame)</td><td><b>20 / 30</b></td></tr>
+<tr><td>📐 Resize / Convert</td><td><b>10</b></td></tr>
+<tr><td>📈 Trends tag suggestion</td><td><b>2</b></td></tr></table>
+<h3 style="margin:16px 0 4px">💎 Paid Credit Plan (proposal — payment live হলে চালু)</h3>
+<div class="plan-grid">
+<div class="plan"><b>Starter</b><div class="price">৳499</div>1,000 paid credit<br>Fast queue · সব tool</div>
+<div class="plan"><b>Pro</b><div class="price">৳999</div>3,000 paid credit<br>Fast + quality AI priority</div>
+<div class="plan"><b>Team / Combo</b><div class="price">৳1,299</div>5,000 paid credit<br>Viability + Publisher combo</div>
+</div>
+<p class="small">Payment: bKash / Nagad / bank (live gateway পরে)। Payment confirm হলে super admin backend থেকে credit deposit করবে; deposit + usage দুটোই ledger-এ দেখা যাবে।</p>
+<h3 style="margin:14px 0 4px">🧾 Credit Ledger (সাম্প্রতিক)</h3>
+<ul class="ledger-list" id="ledgerList"><li>এখনো কোনো transaction নেই।</li></ul>
+</div>
+
+
+<div class="grid" style="margin-top:14px">
+<section>
+<div class="card simple-upload">
+<h2 data-i18n="upload">📤 Content Upload</h2>
+<div class="filebox upload-holder" id="uploadHolder">
+<label data-i18n="uploadHolder">Upload holder — video / image drag &amp; drop করুন, অথবা click করুন</label>
+<input id="file" type="file" accept="video/*,image/*">
+<p class="small" id="fileInfo" data-i18n="fileStay" data-i18n-guard="initial">File browser-এই থাকে — কোথাও upload হয় না।</p>
+</div>
+<div class="add-new-box" id="addNewBox" hidden>
+<p data-i18n="addNewNote">✅ Result হয়ে গেছে — upload file auto সরিয়ে দেওয়া হয়েছে। Result নিচে আছে।</p>
+<button type="button" class="btn btn-main" id="addNewBtn" data-i18n="addNew">➕ Add New</button>
+</div>
+<label data-i18n="selectPlatform">Select Platform</label>
+<select id="platformSelect">
+<option value="All">🌐 All platforms — পাশাপাশি side-by-side compare</option>
+<option value="Facebook">📘 Facebook</option>
+<option value="YouTube">▶ YouTube</option>
+<option value="TikTok">🎵 TikTok</option>
+<option value="Bilibili">📺 Bilibili</option>
+<option value="Instagram">📸 Instagram</option>
+</select>
+<button type="button" class="btn btn-main go-check" id="checkBtn" data-i18n="goCheck" onclick="return window.__goCheck&&window.__goCheck(event)">▶ Go Check</button>
+<a class="trend-shortcut" href="#trendsCard">📈 Google Trends — Tag Suggestion <span>● চালু আছে ↓</span></a>
+<p class="small" style="text-align:center;margin-top:8px">Full-width captcha version · 15 Dec — উপরের নীল-বেগুনি button চাপলেই সরাসরি Trends card-এ যাবেন। Backend API: public app-এ কোনো API key section নেই; AI key শুধু super admin developer backend-এ hidden</p>
+</div>
+
+<div class="card result-full tool-card" id="resizeCard">
+<h2>📐 1-Click Resize — 16:9 ⇄ 9:16 Fit (Vice Versa)</h2>
+<p class="hint">এখানেই আলাদা upload দিয়ে <b>16:9 থেকে 9:16 (1080×1920)</b>, আবার <b>9:16 থেকে 16:9 (1920×1080)</b> — দুই দিকেই এক click-এ resize/convert হবে — <b>auto download হবে না</b>; convert শেষ হলে নিচে manual <b>Download</b> button আসবে, সেটা click করলেই download হবে। Default <b>Fit (blur background)</b> — মূল ছবি crop হবে না, পুরো frame থাকবে। Video হলে browser-এ realtime convert হবে (video যত লম্বা, তত সময়), high bitrate-এ; original file অপরিবর্তিত থাকবে। সৎ note: browser re-encode করে, তাই mathematically lossless নয় — তবে crop ছাড়া fit + high bitrate-এ quality compromise সবচেয়ে কম।</p>
+<div class="filebox upload-holder" id="resizeUploadHolder" style="border-color:#00897b;background:linear-gradient(135deg,#fff,#e6fff7)">
+<label>📐 Resize-এর আলাদা Upload holder — শুধু resize করলে এখানেই video / image drag &amp; drop করুন, অথবা click করুন</label>
+<input id="resizeFile" type="file" accept="video/*,image/*">
+<p class="small" id="resizeFileInfo">Main Content Upload / AI Vision upload-এর সাথে এর সম্পর্ক নেই — তিনটাই আলাদা। শুধু resize-এর জন্য উপরের main upload লাগবে না। File browser-এই থাকে, কোথাও upload/save হয় না। এখানে file না থাকলে সুবিধার জন্য main upload-এর file fallback হিসেবে চলবে।</p>
+</div>
+<div class="resize-dir" role="group" aria-label="Resize ratio">
+<div class="resize-choice"><button type="button" class="btn resize-dir-btn" id="resizeTo916" data-target="1080x1920" aria-label="Resize to 9:16">9:16</button><div class="resize-platform">YouTube Shorts · Facebook Reels · TikTok · Instagram Reels</div></div>
+<div class="resize-choice"><button type="button" class="btn resize-dir-btn" id="resizeTo169" data-target="1920x1080" aria-label="Resize to 16:9">16:9</button><div class="resize-platform">YouTube Long · Facebook Video · Bilibili</div></div>
+</div>
+<div class="row">
+<div><label>Target size</label><select id="resizeTarget"><option value="1080x1920">9:16 · 1080×1920 (Shorts/Reels/TikTok)</option><option value="720x1280">9:16 · 720×1280 (ছোট file)</option><option value="1920x1080">16:9 · 1920×1080 (Long/Bilibili)</option><option value="1280x720">16:9 · 1280×720 (ছোট file)</option><option value="1080x1080">1:1 · 1080×1080 (Square)</option></select></div>
+<div><label>Fit mode</label><select id="resizeMode"><option value="blur">Fit — blur background (crop নয়, recommended)</option><option value="pad">Fit — কালো pad background (crop নয়)</option><option value="crop">Fill — crop করে full screen</option></select></div>
+</div>
+<canvas id="resizePreview" width="320" height="180"></canvas>
+<p class="small" id="resizePreviewCaption" style="text-align:center;margin:2px 0 0">Preview — actual 16:9 ratio, ছোট size-এ (creator-এর আন্দাজের জন্য)</p>
+<button type="button" class="btn btn-main" id="resizeBtn">📐 1 Click-এ 9:16 (1080×1920) Resize / Convert করুন</button>
+<button type="button" class="btn btn-soft" id="resizeCancel" hidden style="margin-top:10px">✕ Convert বন্ধ করুন</button>
+<div class="ai-status" id="resizeStatus">আগে এই Resize card-এর আলাদা Upload holder-এ video/image দিন — 16:9 হলে 9:16, 9:16 হলে 16:9 target auto সাজিয়ে দেওয়া হবে; চাইলে উপরের ratio button / Target size দিয়ে বদলান। তারপর 1 click-এ resize করুন।</div>
+<p style="margin-top:12px"><a id="resizeDownload" class="btn btn-main" hidden download style="display:none;text-align:center;text-decoration:none">⬇ Download করুন</a></p>
+</div>
+
+<div class="card result-full ai-card" id="aiVisionCard">
+<div class="ai-head"><h2 data-i18n="aiVision">🤖 AI Vision Check — আসল frame পড়ে check</h2><span class="ai-badge">Priority: Gemini → OpenAI → Groq → OpenRouter</span></div>
+<p class="hint">Upload করা video থেকে frame বের করে (image হলে সরাসরি) AI vision-কে পাঠানো হবে। Check হবে: <b>sexual, vulgar, destructive/harmful, arms/weapons, child safety, hate/harassment, dangerous acts, politics/elections/national issue, war/extremism/war crime, abuse/bullying, graphic violence, self-harm, spam/scam, impersonation/privacy, misinformation, regulated goods ও visible copyright/reused signs</b>। Frame preview নিচে দেখা যাবে, যাতে বোঝা যায় engine কী পড়েছে।</p>
+<div class="filebox upload-holder" id="aiUploadHolder" style="border-color:#7b1fa2;background:linear-gradient(135deg,#fff,#f7eaff)">
+<label>🤖 AI Vision-এর আলাদা Upload holder — শুধু AI check করলে এখানেই video / image drag &amp; drop করুন, অথবা click করুন</label>
+<input id="aiFile" type="file" accept="video/*,image/*">
+<p class="small" id="aiFileInfo">Main Content Upload-এর সাথে এর সম্পর্ক নেই — দুটো আলাদা। শুধু AI check-এর জন্য উপরের main upload লাগবে না। File browser-এই থাকে, কোথাও save হয় না; শুধু বের করা frame backend proxy হয়ে AI provider-এর কাছে যাবে।</p>
+</div>
+<div class="add-new-box" id="aiAddNewBox" hidden>
+<p>✅ AI result হয়ে গেছে — AI upload file auto সরিয়ে দেওয়া হয়েছে। Result নিচে আছে, main upload অপরিবর্তিত।</p>
+<button type="button" class="btn btn-main" id="aiAddNewBtn" style="background:linear-gradient(90deg,#7b1fa2,#d81b60)">➕ Add New — নতুন AI check</button>
+</div>
+<div class="secure-note">🔐 <b>AI engine backend থেকে চলবে:</b> এই public app-এ কোনো API key দেওয়ার বা দেখার ব্যবস্থা নেই। Key শুধু super admin developer (Sumon + Nil) backend-এ hidden থাকে; এখান থেকে শুধু frame backend proxy-তে যাবে, result ফিরে আসবে।</div>
+<div class="priority-note">🎯 <b>Backend priority:</b> 1) Gemini &nbsp;→&nbsp; 2) OpenAI &nbsp;→&nbsp; 3) Groq &nbsp;→&nbsp; 4) OpenRouter (শেষে, charge এড়াতে)। একটা fail/quota শেষ হলে backend পরেরটা auto চালাবে; কোনটা দিয়ে result এলো তা status ও report-এ লেখা থাকবে।</div>
+<div class="row" style="margin-top:4px">
+<div><label>Video থেকে কয়টি frame</label><select id="aiFrames"><option value="3">3 frame (শুরু / মাঝ / শেষ)</option><option value="5">5 frame (বেশি নিখুঁত, বেশি credit)</option></select></div>
+<div><label>&nbsp;</label><button type="button" class="btn btn-main" id="aiCheckBtn" style="margin-top:0;background:linear-gradient(90deg,#7b1fa2,#d81b60)">🤖 AI Vision Check করুন</button></div>
+</div>
+<div class="ai-status" id="aiStatus">শুধু AI check করলে উপরের 🤖 AI Vision upload holder-এই video/image দিন (main upload লাগবে না), তারপর সরাসরি AI Vision Check চাপুন।</div>
+<div class="frame-strip" id="frameStrip"></div>
+<div id="aiResult"></div>
+<p class="small" style="margin-top:10px">সীমা: frame check শুধু চোখে দেখা অংশের — audio/voice/music শোনা হয় না, আর এটি YouTube Content ID / Facebook Rights Manager library scan নয়, তাই অন্যের clip/music copyright ধরা এর কাজ নয়। সেটার জন্য source/licence proof + platform-এর নিজের check লাগবে।</p>
+</div>
+<div class="card result-full" id="resultCard">
+<h2 data-i18n="result">Result</h2>
+<p class="hint" data-i18n="resultHint">Category অনুযায়ী image, video, voice, music ও writing-এর অবস্থা।</p>
+<div class="result" id="result" data-i18n="notChecked" data-i18n-guard="initial">Check এখনো হয়নি</div>
+<div class="small" id="resultMeta" style="text-align:center;margin-top:8px;font-weight:700">As of: — · Rules version date: 14/12/2026</div>
+<div id="platformResults"></div>
+<div class="ps-list" id="psList"></div>
+<div class="reco" id="recommendation" hidden><div class="reco-head" data-i18n="reco">⭐ Recommendation — আমাদের plus point</div><div class="reco-body" id="recoBody"></div></div>
+<div class="btn-row">
+<button class="btn btn-soft" id="copyBtn" data-i18n="copy">Report copy</button>
+<button class="btn btn-soft" id="downloadBtn" data-i18n="download">Report download</button>
+</div>
+</div>
+<div class="card result-full trends-card" id="trendsCard">
+<h2>📈 Google Trends — Tag Suggestion <span class="trend-live">● চালু আছে</span></h2>
+<div class="trend-steps"><span>১️⃣ Topic লিখুন</span><span>২️⃣ “Tag Suggestion বানান” চাপুন</span><span>৩️⃣ Tag-এ click করে Trends দেখুন ↗</span></div>
+<p class="hint">Topic/title থেকে tag suggestion তৈরি হবে, প্রতিটি tag-এ click করলে <b>Google Trends</b>-এ সেই tag-এর trend দেখা যাবে। এটি শুধু public Trends page-এর link — কোনো scraping/API নয়, Google-এর নিয়ম ভাঙে না। Tag suggestion মানেই view-এর guarantee নয়; Trends-এ উঠতি কিনা দেখে বেছে নিন।</p>
+<label>Topic / Title (খালি রাখলে উপরের title/tags ব্যবহার হবে)</label>
+<input id="trendTopic" placeholder="যেমন: খুশকি দূর করার উপায় / AI tools tutorial">
+<div class="btn-row">
+<button type="button" class="btn btn-main" id="trendBtn" style="width:auto;margin-top:0">📈 Tag Suggestion বানান</button>
+<button type="button" class="btn btn-soft" id="trendCopy">Tag copy করুন</button>
+<a class="tag-chip" id="trendExplore" href="https://trends.google.com/trending?geo=BD" target="_blank" rel="noopener">🔥 আজকের Trending (BD) ↗</a>
+<a class="tag-chip" href="https://studio.youtube.com" target="_blank" rel="noopener">▶ YouTube Studio (tag বসাতে) ↗</a>
+</div>
+<div class="trend-empty" id="trendEmpty">📈 এখানেই tag suggestion আসবে<br><span style="font-weight:600">এখনো বানানো হয়নি — Topic লিখে উপরের নীল button চাপুন, সঙ্গে সঙ্গে এখানে tag দেখা যাবে।</span></div>
+<div class="tag-chips" id="trendTags"></div>
+<p class="trend-status" id="trendNote" role="status" aria-live="polite">● Trends চালু আছে — Tag বানাতে Topic লিখে উপরের button চাপুন। Country selector অনুযায়ী Trends-এর দেশ (geo) বদলাবে।</p>
+</div>
+<div class="card result-full" id="ruleGuide">
+<h2>📖 Rules ব্যাখ্যা — chip-এ click করলে এখানে আসবেন</h2>
+<p class="hint">উপরে যেকোনো rule chip-এ (যেমন Community Guidelines, Content ID copyright) click করলে সেই নিয়মের block-এ সরাসরি চলে যাবেন, পড়ে নিতে পারবেন। Video file-এ থাকে না / publish-এর সময় দেওয়া যায় এমন জিনিসে Red flag হবে না — শুধু suggestion আসবে।</p>
+<div class="rule-blocks" id="ruleBlocks"></div>
+</div>
+<details class="fold">
+<summary>⚙️ Advanced details — title, description, channel, source ও rules (click করলে খুলবে)</summary>
+<div class="notice"><b>সৎ সীমা:</b> এটি pre-publish rules/source checker। এটি YouTube Content ID, Facebook Rights Manager বা কোনো platform-এর private database scan করে না, তাই “copyright নেই” guarantee দিতে পারে না। Final green signal-এর জন্য YouTube Studio Checks / Facebook-এর নিজের check-ও দেখতে হবে।</div>
+<div class="card">
+<h2>1) Content তথ্য</h2>
+<p class="hint">Title, description, tags ও channel দিন। Writing risk এখান থেকে check হবে।</p>
+<label>Title / Headline (optional for check)</label>
+<input id="title" placeholder="থাকলে লিখুন — না থাকলে suggestion আসবে, Red হবে না">
+<label>Description (optional for check)</label>
+<textarea id="description" placeholder="থাকলে লিখুন — না থাকলে suggestion আসবে, Red হবে না"></textarea>
+<label>Tags / Hashtags</label>
+<input id="tags" placeholder="#Shorts, #Bangla, topic tag">
+<div class="row">
+<div><label>Content type</label><select id="contentType"><option value="short">Short / Reel (9:16)</option><option value="long">Long video (16:9)</option><option value="square">Square post/video (1:1)</option><option value="mixed">Mixed — সব size</option></select></div>
+<div><label>Audience</label><select id="audience"><option value="general">General audience</option><option value="kids">Made for kids</option><option value="notkids">Not made for kids</option></select></div>
+</div>
+<label>Channel (optional)</label>
+<select id="channel"><option value="">— Channel (optional) —</option><option value="জীবন যাপন | Jibon Japon">জীবন যাপন | Jibon Japon</option><option value="Muslima | মুসলিমা">Muslima | মুসলিমা</option><option value="Khamare | খামারে">Khamare | খামারে</option><option value="Rupshinger | রুপ সিঙ্গার">Rupshinger | রুপ সিঙ্গার</option><option value="AI School">AI School</option><option value="Tipponi | টিপ্পনী">Tipponi | টিপ্পনী</option><option value="Goppobazz | গপ্পবাজ">Goppobazz | গপ্পবাজ</option><option value="Gatok Studio | গাতক">Gatok Studio | গাতক</option><option value="Kobiyal | কবিয়াল">Kobiyal | কবিয়াল</option><option value="BabuTV">BabuTV</option><option value="গুরুগৃহ | Gurugriho">গুরুগৃহ | Gurugriho</option><option value="রসুই ঘর | Rosoi Ghor">রসুই ঘর | Rosoi Ghor</option><option value="Kintu | কিন্তু">Kintu | কিন্তু</option><option value="Other">Other</option></select>
+<p class="small">Auto-detect নেই — manually select করুন। উপরে Select Platform থেকে একটা select করলেও result-এ সব platform পাশাপাশি আসবে, যাতে দেখা যায় কোনটা কোথায় allow, কোথায় allow নয়। Selected platform-টা orange outline-এ highlight থাকবে এবং তার rules tag হয়ে যাবে।</p>
+<div id="platformRules" class="notice" style="margin-top:10px"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>2) File ও source check</h2>
+<p class="hint">প্রতিটি অংশ কোথা থেকে এসেছে সত্যি করে বেছে নিন। Unknown / অন্যের copyrighted হলে Red Alert আসবে।</p>
+<div class="row">
+<div><label>🖼 Image / Thumbnail source</label><select id="srcImage" class="source"><option value="own">নিজের তৈরি</option><option value="ai">AI-generated (disclosure দেব)</option><option value="licensed">Licensed / commercial free</option><option value="unknown">জানা নেই</option><option value="copyrighted">অন্যের copyrighted</option></select></div>
+<div><label>🎬 Video clip source</label><select id="srcVideo" class="source"><option value="own">নিজের তৈরি</option><option value="ai">AI-generated (disclosure দেব)</option><option value="licensed">Licensed / commercial free</option><option value="unknown">জানা নেই</option><option value="copyrighted">অন্যের copyrighted</option></select></div>
+<div><label>🎙 Voice source</label><select id="srcVoice" class="source"><option value="own">নিজের / অনুমতি নেওয়া voice</option><option value="ai">AI voice (commercial licence আছে)</option><option value="licensed">Licensed / commercial free</option><option value="unknown">জানা নেই / licence জানা নেই</option><option value="copyrighted">অন্যের voice / clone অনুমতি ছাড়া</option></select></div>
+<div><label>🎵 Music source</label><select id="srcMusic" class="source"><option value="own">নিজের তৈরি</option><option value="ai">AI music (commercial licence আছে)</option><option value="licensed">Licensed / YouTube Audio Library</option><option value="unknown">জানা নেই</option><option value="copyrighted">অন্যের copyrighted গান</option></select></div>
+<div><label>✍ Writing / Script source</label><select id="srcWriting" class="source"><option value="own">নিজের লেখা</option><option value="ai">AI-assisted, নিজে edit করা</option><option value="licensed">Licensed / অনুমতি নেওয়া</option><option value="unknown">জানা নেই</option><option value="copyrighted">অন্যের লেখা copy</option></select></div>
+<div><label>🤖 AI disclosure</label><select id="aiDisclosure"><option value="yes">হ্যাঁ, platform-এ AI label দেব</option><option value="na">AI ব্যবহার হয়নি</option><option value="no">না, label দেব না</option></select></div>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>3) YT + FB Community / Content Rules</h2>
+<p class="hint">সবগুলো সত্যি হলে tick দিন। Video file-এ এগুলো থাকে না, তাই tick বাকি থাকলে Red/NOT ALLOW হবে না — শুধু suggestion আসবে। কোনো নিয়ম সত্যি না হলে publish-এর আগে content ঠিক করুন।</p>
+<div class="checks" id="rules">
+<label class="check"><input type="checkbox" data-cat="Writing"> Title/description misleading বা clickbait নয়</label>
+<label class="check"><input type="checkbox" data-cat="Writing"> Spam, fake engagement, comment-bait নেই</label>
+<label class="check"><input type="checkbox" data-cat="Video"> Hate, harassment বা targeted abuse নেই</label>
+<label class="check"><input type="checkbox" data-cat="Video"> Dangerous act / harmful challenge দেখানো হয়নি</label>
+<label class="check"><input type="checkbox" data-cat="Video"> Sexual / shocking content নেই (audience অনুযায়ী safe)</label>
+<label class="check"><input type="checkbox" data-cat="Writing"> Medical/financial/news claim যাচাই করা, অতিরঞ্জন নেই</label>
+<label class="check"><input type="checkbox" data-cat="Video"> Reused content নয় — নিজের original value/commentary আছে</label>
+<label class="check"><input type="checkbox" data-cat="Image"> Thumbnail misleading নয়, অন্যের face/logo অনুমতি ছাড়া নয়</label>
+<label class="check"><input type="checkbox" data-cat="Voice"> Voice কারও impersonation নয় / অনুমতি আছে</label>
+<label class="check"><input type="checkbox" data-cat="Music"> Music licence / source proof সংরক্ষণ করা আছে</label>
+<label class="check"><input type="checkbox" data-cat="Writing"> Made-for-kids সিদ্ধান্ত ঠিকভাবে নেওয়া হয়েছে</label>
+<label class="check"><input type="checkbox" data-cat="Video"> Subtitle, channel logo ও description ঠিক আছে</label>
+</div>
+<div class="btn-row">
+<button class="btn btn-soft" id="sampleBtn">Sample দিয়ে test</button>
+<button class="btn btn-soft" id="clearBtn">Clear</button>
+</div>
+</div>
+</details>
+</section>
+
+<aside>
+<div class="card">
+<h2 data-i18n="publishPlan">Publish Plan — Size / Shape</h2>
+<p class="hint">Green Pass হলে এই plan অনুযায়ী export ও publish। Red থাকলে আগে fix, তারপর publish।</p>
+<table><thead><tr><th>Platform</th><th>Size</th><th>Note</th></tr></thead><tbody id="planBody">
+<tr><td>YouTube Long</td><td>16:9 · 1920×1080</td><td>Title + description + tags</td></tr>
+<tr><td>YouTube Shorts</td><td>9:16 · 1080×1920</td><td>60s, #Shorts</td></tr>
+<tr><td>Facebook Reel</td><td>9:16 · 1080×1920</td><td>Viral-type caption tags</td></tr>
+<tr><td>Facebook Video</td><td>16:9 / 1:1</td><td>Page অনুযায়ী</td></tr>
+<tr><td>TikTok / Instagram</td><td>9:16 · 1080×1920</td><td>Caption + hashtags</td></tr>
+<tr><td>Bilibili</td><td>16:9 · 1920×1080</td><td>Title/description/tags</td></tr>
+</tbody></table>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2 data-i18n="dailyRules">Daily Rules Update</h2>
+<p class="hint">Rules version date: <b id="rulesVersion">14/12/2026</b></p>
+<p class="small"><b>As of note:</b> Community guideline যেকোনো সময় বদলাতে পারে। প্রতিটি report-এ check-এর <b>As of date/time (Asia/Dhaka)</b> ও এই <b>rules version date</b> থাকবে; publish-এর ঠিক আগে আবার check করুন।</p>
+<p class="small">প্রতিদিন YouTube Community Guidelines, YouTube copyright/reused-content policy, Facebook Community Standards ও monetization rules দেখে এই file-এর checklist update করতে হবে। ভবিষ্যৎ SaaS version-এ server-side daily rules feed + version history থাকবে; এই file-first version নিজে থেকে internet থেকে rules টানে না।</p>
+<p class="small">Official source: YouTube Help / Community Guidelines, Meta Transparency Center / Community Standards। কোনো third-party “green guarantee” বিশ্বাস করা যাবে না।</p>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2 data-i18n="reportPreview">Report Preview</h2>
+<pre id="report">Check করার পর report এখানে আসবে।</pre>
+</div>
+</aside>
+</div>
 </main>
+<footer>Content Checker Gateway · Product of PromoSiBD · File-first SaaS — code আপনার হাতে, পরে hosting-এ তোলা যাবে।</footer>
+
+<div id="loadingOverlay" role="alert" aria-live="assertive" aria-busy="true">
+<div class="loading-box">
+<div class="huge-spinner app-logo" role="img" aria-label="Content Viability logo" title="Content Viability"></div>
+<h3>WORKING…</h3>
+<p class="working-sub">⏳ Check চলছে — কাজ হচ্ছে, অপেক্ষা করুন<br>Please wait, checking your content</p>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-pct" id="progressPct">0%</div>
+<div class="loading-steps" id="loadingSteps">
+<div class="step" data-step="0">⬜ 📤 Upload / file পড়া হচ্ছে</div>
+<div class="step" data-step="1">⬜ 🏷 Platform rules check হচ্ছে</div>
+<div class="step" data-step="2">⬜ © Copyright source check হচ্ছে</div>
+<div class="step" data-step="3">⬜ 📋 Report, suggestion ও recommendation তৈরি হচ্ছে</div>
+</div>
+<div class="loading-dots">●●●</div>
+</div>
+</div>
+
+<script>
+/* Standalone Go Check handler — runs even if the main script below fails.
+   Shows the full-screen WORKING overlay FIRST, steps through progress,
+   then calls runCheck() from the main script. */
+(function(){
+  var checking=false;
+  window.__goCheck=function(ev){
+    if(ev&&ev.preventDefault)ev.preventDefault();
+    if(checking)return false;
+    checking=true;
+    var btn=document.getElementById('checkBtn');
+    var overlay=document.getElementById('loadingOverlay');
+    var fill=document.getElementById('progressFill');
+    var pct=document.getElementById('progressPct');
+    var steps=overlay?overlay.querySelectorAll('.step'):[];
+    var old=btn?btn.innerHTML:'';
+    if(btn){btn.disabled=true;btn.innerHTML='<span class="spin">⏳</span> WORKING… Check চলছে';}
+    if(overlay){overlay.classList.add('show');overlay.style.display='grid';}
+    var labels=['⬜ 📤 Upload / file পড়া হচ্ছে','⬜ 🏷 Platform rules check হচ্ছে','⬜ © Copyright source check হচ্ছে','⬜ 📋 Report, suggestion ও recommendation তৈরি হচ্ছে'];
+    var i=0;
+    function paint(){
+      var p=Math.min(100,Math.round((i/4)*100));
+      if(fill)fill.style.width=p+'%';
+      if(pct)pct.textContent=p+'%';
+      for(var k=0;k<steps.length;k++){
+        steps[k].className='step'+(k<i?' done':(k===i?' active':''));
+        steps[k].textContent=(k<i?'✅ ':(k===i?'⏳ ':'⬜ '))+labels[k].slice(2);
+      }
+    }
+    paint();
+    var timer=setInterval(function(){
+      i++;
+      if(i<4){paint();return;}
+      clearInterval(timer);
+      paint();
+      /* Brief 100% hold so the user clearly sees it worked, then run + close. */
+      setTimeout(function(){
+        try{
+          if(typeof window.runCheck==='function')window.runCheck();
+          else throw new Error('runCheck not loaded');
+        }catch(err){
+          var r=document.getElementById('result');
+          if(r){r.className='result alert';r.textContent='🔴 Check হয়নি — আবার Go Check চাপুন';}
+          if(window.console)console.error(err);
+        }finally{
+          if(overlay){overlay.classList.remove('show');overlay.style.display='none';}
+          if(btn){btn.disabled=false;btn.innerHTML=old;}
+          checking=false;
+        }
+      },450);
+    },650);
+    return false;
+  };
+})();
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const cats=["Image","Video","Voice","Music","Writing"];
+let lastReport="";
+let fileMeta="No file selected";
+
+$("file").addEventListener("change",e=>{
+  const f=e.target.files[0];
+  if(!f){fileMeta="No file selected";$("fileInfo").textContent=fileMeta;return;}
+  fileMeta=`${f.name} · ${(f.size/1048576).toFixed(2)} MB · ${f.type||"unknown type"}`;
+  $("fileInfo").textContent=fileMeta+" · metadata পড়া হচ্ছে…";
+  const url=URL.createObjectURL(f);
+  const done=(w,h)=>{const r=w&&h?(w/h).toFixed(3):"?";fileMeta+=` · ${w}×${h} · aspect ${r}`;$("fileInfo").textContent=fileMeta;URL.revokeObjectURL(url);};
+  if(f.type.startsWith("image/")){const img=new Image();img.onload=()=>done(img.naturalWidth,img.naturalHeight);img.onerror=()=>{$("fileInfo").textContent=fileMeta;};img.src=url;}
+  else if(f.type.startsWith("video/")){const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>done(v.videoWidth,v.videoHeight);v.onerror=()=>{$("fileInfo").textContent=fileMeta;};v.src=url;}
+  else $("fileInfo").textContent=fileMeta;
+});
+
+/* Result-এর পর upload file auto সরে যাবে, সেখানে Add New আসবে (Sumon 14 Dec).
+   Report-এ file-এর নাম আগেই লেখা হয়ে যায়, তারপরই এটি ডাকা হয়।
+   File সত্যিই সরানো হয় — লুকিয়ে রাখা হয় না; AI Vision আবার করতে হলে
+   Add New দিয়ে file আবার দিতে হবে। */
+window.__cvShowAddNew=function(){
+  const input=$("file");
+  if(!input||!(input.files&&input.files.length))return false;
+  input.value="";
+  fileMeta="No file selected";
+  $("uploadHolder").hidden=true;
+  $("addNewBox").hidden=false;
+  return true;
+};
+$("addNewBtn").addEventListener("click",()=>{
+  $("addNewBox").hidden=true;
+  $("uploadHolder").hidden=false;
+  $("file").value="";
+  fileMeta="No file selected";
+  const lang=(window.__cvLocale&&window.__cvLocale.lang)||"bn";
+  $("fileInfo").textContent=(window.__cvI18n&&window.__cvI18n.t)?window.__cvI18n.t(lang,"fileStay"):"File browser-এই থাকে — কোথাও upload / save হয় না।";
+  $("uploadHolder").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+function sourceStatus(v){
+  if(v==="copyrighted")return{level:"red",label:"🔴 RED",msg:"অন্যের copyrighted source ব্যবহার হয়েছে",fix:"নিজের তৈরি / licensed / copyright-free বিকল্প দিয়ে replace করুন, অথবা লিখিত licence নিয়ে proof সংরক্ষণ করুন।"};
+  if(v==="unknown")return{level:"red",label:"🔴 RED",msg:"Source / licence জানা নেই — proof ছাড়া publish ঝুঁকি",fix:"Source খুঁজে licence proof (screenshot/link) সংরক্ষণ করুন; না পেলে নিচের Recommendation-এর free বিকল্প ব্যবহার করুন।"};
+  if(v==="ai")return{level:"yellow",label:"🟡 CHECK",msg:"AI source — commercial licence ও AI disclosure নিশ্চিত হয়নি",fix:"Tool-এর commercial licence check করে proof রাখুন এবং platform-এ AI label/disclosure দিন।"};
+  return{level:"green",label:"🟢 GREEN",msg:"Source ঠিক আছে বলে জানানো হয়েছে",fix:"Licence proof সংরক্ষণ করে publish plan অনুযায়ী এগোন।"};
+}
+const catIcon={Image:"🖼",Video:"🎬",Voice:"🎙",Music:"🎵",Writing:"✍"};
+function addIssue(status,cat,problem,fix){status[cat].issues.push({problem,fix});}
+function worse(a,b){const rank={green:0,yellow:1,red:2};return rank[b]>rank[a]?b:a;}
+
+
+const PLATFORMS={
+  YouTube:{icon:"▶",rules:["Community Guidelines","Content ID copyright","Reused / inauthentic content","AI disclosure label","Made for kids","Clickbait title/thumbnail","#Shorts tag (Shorts-এ)","Title 100 character"],
+    note:"Copyright-এ Content ID claim/strike, reused হলে monetization বন্ধ হতে পারে।"},
+  Facebook:{icon:"📘",rules:["Community Standards","Rights Manager copyright","Engagement / comment-bait নিষেধ","Misleading health claim","Original content (monetization)","AI label","Clickbait demotion"],
+    note:"Engagement-bait ও misleading claim-এ reach/monetization কমে বা content remove হয়।"},
+  TikTok:{icon:"🎵",rules:["Community Guidelines","Commercial music restriction","AI-generated content label","Dangerous act নিষেধ","Medical claim সতর্কতা","Copyright audio mute/remove","9:16 preferred (Reels)"],
+    note:"Commercial account-এ সাধারণ গান ব্যবহার সীমিত; audio mute হতে পারে।"},
+  Instagram:{icon:"📸",rules:["Community Guidelines","Copyright audio","AI label","Engagement-bait","Health claim সতর্কতা","Branded content disclosure","9:16 preferred (Reels)"],
+    note:"Hashtag বেশি হলেও সাধারণত চলে, কিন্তু copyright audio ও engagement-bait-এ সমস্যা।"},
+  Bilibili:{icon:"📺",rules:["Copyright review","AI content note","Subtitle / title পরিষ্কার","16:9 preferred","Misleading claim সতর্কতা"],
+    note:"Review-তে copyright/title/subtitle যাচাই হয়; 16:9 long format সুবিধাজনক।"}
+};
+const RULE_INFO={
+"Community Guidelines":"Platform-এর মূল আচরণ-নিয়ম: hate/harassment, dangerous act, sexual/shocking, spam ও misleading content নিষেধ। Video-র ভিতরের content-এ এগুলো সত্যি থাকলে সমস্যা; শুধু tick বাকি থাকলে Red নয়, publish-এর আগে confirm করার suggestion আসবে।",
+"Community Standards":"Facebook/Instagram-এর মূল নিয়ম: hate speech, harassment, dangerous, sexual, spam ও misleading content নিষেধ। Content-এ সত্যি violation থাকলে remove/reach কমতে পারে; tick বাকি থাকা মানেই violation নয়।",
+"Content ID copyright":"YouTube-এর automatic copyright match system। অন্যের গান/video/audio মিললে claim, mute, block বা strike হতে পারে। এটি platform-এর private database scan — এই checker তা করতে পারে না; নিজের/licensed source ব্যবহার করুন, licence proof রাখুন।",
+"Rights Manager copyright":"Facebook-এর copyright match system। অন্যের content মিললে block/mute/monetization অন্যের কাছে যেতে পারে। নিজের/licensed source ব্যবহার করুন, proof রাখুন।",
+"Copyright audio":"অন্যের গান/audio অনুমতি ছাড়া ব্যবহার করলে mute/remove হতে পারে। Copyright-free বা licensed audio নিন, licence proof রাখুন।",
+"Copyright audio mute/remove":"TikTok-এ copyright audio ধরা পড়লে sound mute বা video remove হতে পারে। Commercial account-এ সাধারণ গান আরও সীমিত। Licensed/commercial-use audio নিন।",
+"Copyright review":"Bilibili review-তে copyright যাচাই হয়। অন্যের content হলে reject হতে পারে। নিজের/licensed content দিন, proof রাখুন।",
+"Reused / inauthentic content":"অন্যের content প্রায় হুবহু আবার upload করলে YouTube monetization বন্ধ হতে পারে। নিজের original value — commentary, edit, শিক্ষা — যোগ করুন। শুধু tick বাকি থাকলে Red নয়, suggestion আসবে।",
+"Original content (monetization)":"Facebook monetization-এর জন্য নিজের original content লাগে; অন্যের content re-upload করলে monetization পাওয়া যায় না। নিজের তৈরি content দিন।",
+"AI disclosure label":"AI দিয়ে তৈরি/বদলানো realistic content হলে publish-এর সময় platform-এ AI label/disclosure দিতে হয়। এটি video file-এ থাকে না, upload-এর সময় দেওয়া যায় — তাই label এখনো না দেওয়া থাকলে Red নয়, suggestion: publish-এর সময় label দিন।",
+"AI-generated content label":"AI content হলে TikTok-এ AI label দিতে হয়। Upload-এর সময় দেওয়া যায়, video file-এ থাকে না — তাই এখন না থাকলে suggestion, Red নয়।",
+"AI label":"AI content হলে platform-এ AI label দিতে হয়। Upload-এর সময় দেওয়া যায় — এখন না থাকলে suggestion, Red নয়।",
+"AI content note":"AI content হলে Bilibili-তে note/description-এ জানানো ভালো। Publish-এর সময় দেওয়া যায় — suggestion, Red নয়।",
+"Made for kids":"শিশুদের জন্য content হলে YouTube-এ Made for Kids সেটিং দিতে হয়; তখন comment ও personalized ads বন্ধ থাকে। এটি upload-এর সময়ের সেটিং, video file-এ থাকে না — suggestion, Red নয়।",
+"Clickbait title/thumbnail":"Title/thumbnail-এ মিথ্যা বা অতিরঞ্জিত দাবি (guarantee, secret, shocking) থাকলে remove/demonetize/reach কমতে পারে। Video file-এ title থাকে না; title না থাকলে suggestion। কিন্তু দেওয়া title-এ clickbait wording ধরা পড়লে সেটি আসল problem।",
+"Clickbait demotion":"Clickbait title/caption হলে Facebook reach কমিয়ে দেয়। সত্যি, পরিষ্কার title দিন। Title না থাকলে suggestion, Red নয়।",
+"#Shorts tag (Shorts-এ)":"YouTube Shorts-এ publish-এর সময় title/description-এ #Shorts যোগ করা ভালো। Tag video file-এ থাকে না — না থাকলে শুধু suggestion, Red/NOT ALLOW নয়।",
+"Title 100 character":"YouTube title 100 character-এর মধ্যে রাখা ভালো, বেশি হলে কাটা দেখায়। Title publish-এর সময় দেওয়া/বদলানো যায় — বেশি হলে suggestion, Red নয়।",
+"Engagement / comment-bait নিষেধ":"'Comment করলেই prize', fake like/share চাওয়া ইত্যাদি engagement-bait Facebook-এ নিষেধ। Caption/description-এ থাকে, video file-এ নয়; tick বাকি থাকলে suggestion, Red নয়। সত্যি bait থাকলে publish-এর আগে বাদ দিন।",
+"Engagement-bait":"Fake engagement চাওয়া (like/comment-এর বিনিময়ে prize ইত্যাদি) নিষেধ। Caption-এ থাকে; tick বাকি থাকলে suggestion, Red নয়।",
+"Misleading health claim":"রোগ সারানোর গ্যারান্টি জাতীয় অতিরঞ্জিত health দাবি বিপজ্জনক। Reliable source যাচাই করে disclaimer দিন। শুধু বিষয় health হলেই Red নয় — suggestion: source + disclaimer যোগ করুন।",
+"Health claim সতর্কতা":"Health বিষয়ে অতিরঞ্জিত দাবি এড়ান, reliable source ও disclaimer দিন। বিষয় health হলেই Red নয়, suggestion আসবে।",
+"Medical claim সতর্কতা":"Medical দাবিতে সতর্ক থাকুন: গ্যারান্টি নয়, reliable source ও disclaimer দিন। বিষয় medical হলেই Red নয়, suggestion আসবে।",
+"Misleading claim সতর্কতা":"অতিরঞ্জিত/মিথ্যা দাবি এড়ান, সত্যি wording ব্যবহার করুন। দাবি যাচাই publish-এর আগে করুন — suggestion, শুধু বিষয়ের কারণে Red নয়।",
+"Commercial music restriction":"TikTok commercial/business account-এ সাধারণ জনপ্রিয় গান ব্যবহার সীমিত; commercial-use library-র গান নিন।",
+"Dangerous act নিষেধ":"বিপজ্জনক কাজ/challenge দেখানো নিষেধ, বিশেষ করে অনুকরণযোগ্য হলে। Content-এ সত্যি থাকলে problem; tick বাকি থাকলে suggestion।",
+"Branded content disclosure":"Sponsored/branded content হলে Instagram-এ paid partnership disclosure দিতে হয়। Publish-এর সময় দেওয়া যায় — suggestion, Red নয়।",
+"Subtitle / title পরিষ্কার":"Bilibili-তে পরিষ্কার title ও subtitle থাকলে review ও দর্শক দুটোতেই সুবিধা। Publish-এর সময় যোগ করা যায় — suggestion, Red নয়।",
+"16:9 preferred":"Bilibili-তে 16:9 long format সুবিধাজনক। 9:16 Short দিলেও চলতে পারে, তবে 16:9 version থাকলে ভালো — ALLOW WITH FIX, NOT ALLOW নয়। উপরের 📐 1-Click Resize tool দিয়ে 9:16 থেকে 16:9 (1920×1080) fit version বানিয়ে নেওয়া যায়, আবার 16:9 থেকে 9:16-ও হয়।",
+"9:16 preferred (Reels)":"TikTok/Instagram Reel-এ 9:16 (1080×1920) full-screen format সবচেয়ে ভালো দেখায়। Long 16:9 দিলে ছোট দেখায় — ALLOW WITH FIX, NOT ALLOW নয়। উপরের 📐 1-Click Resize tool দিয়ে 16:9 থেকে 9:16 fit version (crop ছাড়া, blur background) বানিয়ে নিন।"
+};
+function ruleSlug(r){return "rule-"+r.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function chipHTML(r){return `<a class="rule-tag" href="#${ruleSlug(r)}" title="ব্যাখ্যা পড়ুন: ${r}">🔗 ${r}</a>`;}
+function reasonRule(n,r){
+  if(n==="Bilibili"&&/16:9|9:16 Short/.test(r))return "16:9 preferred";
+  if(/9:16 cut/.test(r))return "9:16 preferred (Reels)";
+  if(/copyrighted|source জানা নেই/.test(r))return {YouTube:"Content ID copyright",Facebook:"Rights Manager copyright",TikTok:"Copyright audio mute/remove",Instagram:"Copyright audio",Bilibili:"Copyright review"}[n];
+  if(/AI —|AI disclosure|commercial licence/.test(r))return {YouTube:"AI disclosure label",Facebook:"AI label",TikTok:"AI-generated content label",Instagram:"AI label",Bilibili:"AI content note"}[n];
+  if(/Clickbait|Title পরিষ্কার/.test(r))return {YouTube:"Clickbait title/thumbnail",Facebook:"Clickbait demotion",TikTok:"Community Guidelines",Instagram:"Community Guidelines",Bilibili:"Misleading claim সতর্কতা"}[n];
+  return PLATFORMS[n].rules[0];
+}
+function reasonHTML(n,r){const rule=reasonRule(n,r);return `<a class="obs-link" href="#${ruleSlug(rule)}" title="ব্যাখ্যা পড়ুন: ${rule}">🔗 ${r}</a>`;}
+function renderRuleBlocks(){
+  const seen=[];Object.keys(PLATFORMS).forEach(n=>PLATFORMS[n].rules.forEach(r=>{if(!seen.includes(r))seen.push(r);}));
+  $("ruleBlocks").innerHTML=seen.map(r=>{
+    const plats=Object.keys(PLATFORMS).filter(n=>PLATFORMS[n].rules.includes(r)).join(", ");
+    return `<div class="rule-block" id="${ruleSlug(r)}"><h3>${r}</h3><p class="small" style="margin:0 0 6px">Platform: ${plats}</p><p>${RULE_INFO[r]||"এই নিয়ম publish-এর আগে যাচাই করুন। Video file-এ না থাকলে Red নয়, suggestion আসবে।"}</p><a class="rule-back" href="#resultCard">↑ Result-এ ফিরুন</a></div>`;
+  }).join("");
+}
+function showPlatformRules(){
+  const sel=$("platformSelect").value;
+  const names=sel==="All"?Object.keys(PLATFORMS):[sel];
+  $("platformRules").innerHTML="<b>🏷 Tagged rules — "+(sel==="All"?"সব platform":sel)+":</b>"+
+    names.map(n=>`<div style="margin-top:8px"><b>${PLATFORMS[n].icon} ${n}</b><div class="rule-tags">${PLATFORMS[n].rules.map(chipHTML).join("")}</div><div class="small" style="margin-top:5px">${PLATFORMS[n].note}</div></div>`).join("");
+}
+$("platformSelect").addEventListener("change",showPlatformRules);
+showPlatformRules();
+renderRuleBlocks();
+
+function platformEvaluation(ctx){
+  // ctx: {status,title,desc,tags,hashCount,usesAI,aiDisclosure,contentType,audience,uncheckedText,src}
+  const out={};
+  Object.keys(PLATFORMS).forEach(name=>{out[name]={level:"green",reasons:[]};});
+  const hit=(name,level,reason)=>{out[name].level=worse(out[name].level,level);out[name].reasons.push(reason);};
+  const all=(level,reason)=>Object.keys(PLATFORMS).forEach(n=>hit(n,level,reason));
+  // Copyrighted / unknown sources — everywhere red, wording differs
+  ["Image","Video","Voice","Music","Writing"].forEach(c=>{
+    if(ctx.src[c]==="copyrighted"){hit("YouTube","red",c+" copyrighted — Content ID claim/strike ঝুঁকি");hit("Facebook","red",c+" copyrighted — Rights Manager block/mute ঝুঁকি");hit("TikTok","red",c+" copyrighted — remove/mute ঝুঁকি");hit("Instagram","red",c+" copyrighted — remove ঝুঁকি");hit("Bilibili","red",c+" copyrighted — review-তে reject ঝুঁকি");}
+    if(ctx.src[c]==="unknown"){hit("YouTube","red",c+" source জানা নেই — Content ID proof নেই");hit("Facebook","red",c+" source জানা নেই — Rights Manager proof নেই");hit("TikTok","yellow",c+" source জানা নেই — licence যাচাই করুন");hit("Instagram","yellow",c+" source জানা নেই — licence যাচাই করুন");hit("Bilibili","yellow",c+" source জানা নেই — review-এর আগে proof রাখুন");}
+    if(ctx.src[c]==="ai"){all("yellow",c+" AI — commercial licence + AI disclosure নিশ্চিত করুন");}
+  });
+  // AI disclosure label video file-এ থাকে না, publish-এর সময় দেওয়া যায় —
+  // তাই Red/NOT ALLOW নয়, suggestion only in runCheck()।
+  if(ctx.clickbait){hit("YouTube","red","Clickbait/misleading claim — YouTube-এ remove/demonetize ঝুঁকি");hit("Facebook","red","Clickbait — Facebook reach demotion/remove ঝুঁকি");hit("TikTok","yellow","Clickbait wording বদলান");hit("Instagram","yellow","Clickbait wording বদলান");hit("Bilibili","yellow","Title পরিষ্কার করুন, অতিরঞ্জন বাদ দিন");}
+  // Health/medical বিষয় হলেই Red নয়: claim যাচাই + disclaimer publish-এর
+  // আগে যোগ করা যায় — suggestion only in runCheck()। অতিরঞ্জিত clickbait
+  // wording ধরা পড়লে সেটি উপরে আলাদা করে ধরা হয়।
+  // Missing title/headline is NOT a platform block: video file-এ headline থাকে না।
+  // It is handled as a suggestion only in runCheck() — no red/yellow hit here.
+  // Title লম্বা হলে publish-এর সময় ছোট করা যায় — suggestion only, platform hit নয়।
+  // Hashtag বেশি হলে publish-এর সময় কমানো যায় — suggestion only, platform hit নয়।
+  // #Shorts tag missing is NOT a platform block: tag video file-এ থাকে না,
+  // publish-এর সময় যোগ করা হয়। Suggestion only in runCheck() — no hit here.
+  if(ctx.contentType==="short"){hit("Bilibili","yellow","9:16 Short — Bilibili-তে 16:9 version সুবিধাজনক");}
+  if(ctx.contentType==="long"){hit("TikTok","yellow","Long 16:9 — TikTok-এর জন্য 9:16 cut বানান");hit("Instagram","yellow","Long 16:9 — Instagram Reel-এর জন্য 9:16 cut বানান");}
+  // Made-for-kids সেটিং upload-এর সময় দেওয়া যায় — suggestion only in runCheck()।
+  // Unchecked rules tick is NOT a platform block: title/description/clickbait,
+  // engagement-bait, reused, claim যাচাই — এগুলো video file-এ থাকে না / tick না
+  // দেওয়া মানেই violation প্রমাণিত নয়। Suggestion only in runCheck() — no
+  // red/yellow hit here. (Explicit detected risks above — copyrighted source,
+  // clickbait wording — সেগুলো আগের মতোই থাকে।)
+  return out;
+}
+
+function formatAsOf(date){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(date);
+  const v={};parts.forEach(x=>v[x.type]=x.value);
+  return v.day+"/"+v.month+"/"+v.year+" - "+v.hour+":"+v.minute+" "+String(v.dayPeriod||"").toUpperCase()+" (Asia/Dhaka)";
+}
+function runCheck(){
+  const checkedAt=new Date(), asOf=formatAsOf(checkedAt), rulesVersionDate=$("rulesVersion").textContent.trim();
+  const title=$("title").value.trim(), desc=$("description").value.trim(), tags=$("tags").value.trim();
+  const status={}; cats.forEach(c=>status[c]={level:"green",issues:[]});
+  const srcMap={Image:"srcImage",Video:"srcVideo",Voice:"srcVoice",Music:"srcMusic",Writing:"srcWriting"};
+  cats.forEach(c=>{
+    const s=sourceStatus($(srcMap[c]).value);
+    status[c].level=worse(status[c].level,s.level);
+    if(s.level!=="green")addIssue(status,c,s.msg,s.fix);
+  });
+  // Writing checks
+  const clickbait=/(100% guarantee|guaranteed income|secret trick|you won't believe|shocking truth|free money|একদম ফ্রি টাকা|গ্যারান্টি)/i;
+  const suggestions=[];
+  if(!title){
+    const channelName=$("channel").value.trim();
+    const exampleHeadline=channelName&&channelName!=="Other"
+      ? channelName.split("|")[0].trim()+" — আজকের বিষয়: সহজভাবে সম্পূর্ণ গাইড"
+      : "সহজে শিখুন: [বিষয়ের নাম] — সম্পূর্ণ গাইড";
+    const esc=t=>t.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    suggestions.push({
+      html:"💡 <b>Suggestion:</b> Please use a proper headline like &ldquo;"+esc(exampleHeadline)+"&rdquo; — video file-এ headline না থাকা স্বাভাবিক, তাই এটি Red/NOT ALLOW নয়; publish-এর সময় platform-এ পরিষ্কার, misleading নয় এমন headline/title দিন (100 character-এর মধ্যে)।",
+      text:'Suggestion: Please use a proper headline like "'+exampleHeadline+'" — missing headline is not Red/NOT ALLOW; add a clear, non-misleading headline/title at publish time (within 100 characters).'
+    });
+  }
+  if(title.length>100){suggestions.push({html:"💡 <b>Suggestion:</b> Title 100 character-এর বেশি — publish-এর সময় ছোট করে মূল topic সামনে রাখুন। Video file-এ title থাকে না, তাই এটি Red/NOT ALLOW নয়।",text:"Suggestion: Title over 100 characters — shorten at publish time. Not Red/NOT ALLOW."});}
+  if(clickbait.test(title+" "+desc)){status.Writing.level="red";addIssue(status,"Writing","Clickbait / misleading claim সন্দেহ","Guarantee/secret/shocking ধরনের দাবি বাদ দিয়ে সত্যি, যাচাই করা wording ব্যবহার করুন।");}
+  if(!desc){
+    suggestions.push({
+      html:"💡 <b>Suggestion:</b> Please use a proper description like &ldquo;আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts&rdquo; — video file-এ description না থাকা স্বাভাবিক, তাই এটি Red/NOT ALLOW নয়; publish-এর সময় platform-এ 2–3 লাইন description + subscribe block + 5–8 hashtag দিন।",
+      text:'Suggestion: Please use a proper description like "আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts" — missing description is not Red/NOT ALLOW; add 2-3 lines + subscribe block + 5-8 hashtags at publish time.'
+    });
+  }
+  const hashCount=(desc+" "+tags).match(/#[\p{L}\p{N}_]+/gu)?.length||0;
+  if(hashCount>8){suggestions.push({html:"💡 <b>Suggestion:</b> Hashtag "+hashCount+"টি — publish-এর সময় সবচেয়ে relevant 5–8টি রাখুন, বাকি বাদ দিন। Hashtag video file-এ থাকে না, তাই এটি Red/NOT ALLOW নয়।",text:"Suggestion: "+hashCount+" hashtags — keep 5-8 relevant at publish time. Not Red/NOT ALLOW."});}
+  if($("contentType").value==="short" && ["All","YouTube"].includes($("platformSelect").value) && !/#shorts/i.test(title+" "+desc+" "+tags)){
+    suggestions.push({
+      html:"💡 <b>Suggestion:</b> Please add <b>#Shorts</b> in the title/description when publishing on YouTube Shorts — video file-এ tag থাকে না, তাই এটি Red/NOT ALLOW নয়।",
+      text:"Suggestion: Please add #Shorts in the title/description when publishing on YouTube Shorts — missing tag is not Red/NOT ALLOW."
+    });
+  }
+  if(/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc)){
+    suggestions.push({html:"💡 <b>Suggestion:</b> Health/medical বিষয় — claim reliable source দিয়ে যাচাই করুন এবং publish-এর সময় description-এ disclaimer দিন (যেমন: &ldquo;এটি সাধারণ তথ্য, চিকিৎসার বিকল্প নয়&rdquo;)। শুধু বিষয় health হলেই Red/NOT ALLOW নয়; অতিরঞ্জিত গ্যারান্টি জাতীয় দাবি থাকলে বাদ দিন।",text:"Suggestion: Health/medical topic — verify claim with a reliable source and add a disclaimer at publish time. Health topic alone is not Red/NOT ALLOW."});
+  }
+  if($("audience").value==="kids" && ["All","YouTube"].includes($("platformSelect").value)){
+    suggestions.push({html:"💡 <b>Suggestion:</b> Made for kids — upload-এর সময় YouTube-এ Made for Kids সেটিং ঠিকভাবে দিন (comment/personalized ads বন্ধ থাকবে)। এটি upload-এর সেটিং, video file-এ থাকে না — Red/NOT ALLOW নয়।",text:"Suggestion: Made for kids — set Made for Kids correctly at upload time. Not Red/NOT ALLOW."});
+  }
+  // AI disclosure
+  const usesAI=cats.some(c=>$(srcMap[c]).value==="ai");
+  if(usesAI && $("aiDisclosure").value!=="yes"){
+    suggestions.push({html:"💡 <b>Suggestion:</b> AI content — publish-এর সময় platform-এর AI label/disclosure অবশ্যই দিন। Label video file-এ থাকে না, upload-এর সময় দেওয়া যায় — তাই এখন Red/NOT ALLOW নয়; কিন্তু label ছাড়া publish করবেন না।",text:"Suggestion: AI content — add the platform AI label/disclosure at publish time. Not Red/NOT ALLOW now, but do not publish without the label."});
+  }
+  // Rules checklist: tick বাকি = এখনো confirm করা হয়নি, violation প্রমাণিত নয়।
+  // এগুলো (title/description clickbait, engagement-bait, reused, claim যাচাই ইত্যাদি)
+  // video file-এ থাকে না, তাই Red/NOT ALLOW নয় — suggestion only।
+  const uncheckedRules=[...document.querySelectorAll("#rules input")].filter(cb=>!cb.checked).map(cb=>cb.parentElement.textContent.trim());
+  if(uncheckedRules.length){
+    const esc2=t=>t.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    suggestions.push({
+      html:"💡 <b>Suggestion:</b> Publish-এর আগে এই rules confirm করে tick দিন ("+uncheckedRules.length+"টি বাকি) — video file-এ এগুলো থাকে না, তাই tick বাকি থাকা Red/NOT ALLOW নয়: "+uncheckedRules.map(esc2).join("; ")+"। কোনোটা সত্যি না হলে আগে content ঠিক করুন।",
+      text:"Suggestion: Confirm these rules before publish ("+uncheckedRules.length+" unticked) — unticked is not Red/NOT ALLOW: "+uncheckedRules.join("; ")+". If any is not true, fix the content first."
+    });
+  }
+  const levels=cats.map(c=>status[c].level);
+  const overall=levels.includes("red")?"red":levels.includes("yellow")?"yellow":"green";
+  const result=$("result");
+  $("resultMeta").textContent="As of: "+asOf+" · Rules version date: "+rulesVersionDate+((window.__cvLocale)?" · Language: "+window.__cvLocale.lang+" · Country/Region: "+window.__cvLocale.countryLabel:"");
+  if(overall==="green"){result.className="result pass";result.textContent="🟢 GREEN PASS — Publish plan অনুযায়ী এগোন";}
+  else if(overall==="yellow"){result.className="result warn";result.textContent="🟡 YELLOW — Licence/disclosure আবার check করুন";}
+  else{result.className="result alert";result.textContent="🔴 RED ALERT — Fix না করে publish নয়";}
+  const issues=cats.flatMap(c=>status[c].issues.map(i=>({cat:c,...i})));
+  $("psList").innerHTML=cats.map(c=>{
+    const l=status[c].level;
+    const label=l==="green"?"🟢 GREEN / OK":l==="yellow"?"🟡 CHECK":"🔴 RED";
+    if(!status[c].issues.length){
+      return `<div class="ps-ok"><div class="ps-head"><span>${catIcon[c]} ${c}</span><span class="pill green">${label}</span></div>✅ OK — এই অংশে problem পাওয়া যায়নি। Licence proof সংরক্ষণ করে publish plan অনুযায়ী এগোন।</div>`;
+    }
+    const rows=status[c].issues.map(i=>`<div class="ps-cols"><div class="ps-problem"><div class="ps-label">🔴 Problem — কেন ${l==="red"?"Red":"Check"}</div>${i.problem}</div><div class="ps-solution"><div class="ps-label">🛠 Solution — Correction</div>${i.fix}</div></div>`).join("");
+    return `<div class="ps-block cat-${c}"><div class="ps-head"><span>${catIcon[c]} ${c}</span><span class="pill ${l}">${label}</span></div>${rows}</div>`;
+  }).join("");
+  // Final Recommendation block (plus point)
+  const reco=suggestions.map(x=>x.html);
+  if(status.Music.level!=="green")reco.push("🎵 <b>Music-এর বদলে:</b> <a href='https://studio.youtube.com' target='_blank' rel='noopener'>YouTube Audio Library</a> (Studio-র ভিতরে, copyright-free), <a href='https://pixabay.com/music/' target='_blank' rel='noopener'>Pixabay Music</a> বা <a href='https://uppbeat.io' target='_blank' rel='noopener'>Uppbeat</a> free plan — যেটাই নিন, licence page-এর screenshot/link proof হিসেবে রাখুন।");
+  if(status.Image.level!=="green"||status.Video.level!=="green")reco.push("🖼 <b>Stock photo/video:</b> <a href='https://www.pexels.com' target='_blank' rel='noopener'>Pexels</a>, <a href='https://pixabay.com' target='_blank' rel='noopener'>Pixabay</a>, <a href='https://unsplash.com' target='_blank' rel='noopener'>Unsplash</a> — free download, তবু প্রতিটি file-এর licence note রাখুন। Background সরাতে <a href='https://www.remove.bg' target='_blank' rel='noopener'>remove.bg</a>, design-এ <a href='https://www.canva.com' target='_blank' rel='noopener'>Canva</a> free।");
+  if(status.Voice.level!=="green")reco.push("🎙 <b>Voice:</b> নিজের/অনুমতি নেওয়া voice সবচেয়ে safe; AI voice হলে commercial licence আছে এমন plan ব্যবহার করুন, free plan-এর licence publish-এর আগে যাচাই করুন।");
+  if(status.Writing.level!=="green")reco.push("✍ <b>Writing/claim:</b> Health/medical claim হলে reliable source যাচাই করে description-এ disclaimer দিন; clickbait wording বাদ দিয়ে সত্যি title রাখুন।");
+  reco.push("✅ <b>সবসময়:</b> Green পেলেও publish-এর আগে YouTube Studio Checks / Facebook-এর নিজের check দেখুন — ওটাই final signal।");
+  $("recommendation").hidden=false;
+  $("recoBody").innerHTML="<p style='margin:0'>এই content-এর বদলে/সাহায্যে free tool ও copyright-free source ব্যবহার করতে পারেন:</p><ul>"+reco.map(r=>`<li>${r}</li>`).join("")+"</ul>";
+  const selectedPlatform=$("platformSelect").value;
+  const shownPlatforms=selectedPlatform==="All"?Object.keys(PLATFORMS):[selectedPlatform];
+  const platforms=selectedPlatform==="All"?"All (YouTube, Facebook, TikTok, Instagram, Bilibili)":selectedPlatform+" (শুধু এই platform-এর result)";
+  const src={}; cats.forEach(c=>src[c]=$(srcMap[c]).value);
+  const unchecked=[...document.querySelectorAll("#rules input")].filter(cb=>!cb.checked).map(cb=>cb.parentElement.textContent.trim());
+  const platEval=platformEvaluation({status,title,desc,tags,hashCount,usesAI,aiDisclosure:$("aiDisclosure").value,contentType:$("contentType").value,audience:$("audience").value,unchecked,src,clickbait:clickbait.test(title+" "+desc),healthClaim:/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc),hasShortsTag:/#shorts/i.test(title+" "+desc+" "+tags)});
+  const allowText=l=>l==="green"?"🟢 ALLOW":l==="yellow"?"🟡 ALLOW WITH FIX":"🔴 NOT ALLOW";
+  $("platformResults").innerHTML=(selectedPlatform==="All"
+    ?"<h3 style='margin:14px 0 4px'>🌐 Platform অনুযায়ী পাশাপাশি result</h3><p class='small' style='margin:0'>একই content এক platform-এ allow, আরেকটায় not allow হতে পারে — পার্থক্য নিচে।</p>"
+    :"<h3 style='margin:14px 0 4px'>"+PLATFORMS[selectedPlatform].icon+" "+selectedPlatform+" result</h3><p class='small' style='margin:0'>শুধু selected platform ("+selectedPlatform+")-এর result দেখানো হচ্ছে। সব platform দেখতে উপরে All platforms select করুন।</p>")
+    +"<div class='platform-grid"+(shownPlatforms.length===1?" single":"")+"'>"+
+    shownPlatforms.map(n=>{const e=platEval[n];const sel=selectedPlatform===n?" selected":"";
+      return `<div class="platform-card platform-${n}${sel}"><div class="platform-head"><span>${PLATFORMS[n].icon} ${n}${sel?" ★ selected":""}</span><span class="pill ${e.level}">${allowText(e.level)}</span></div><div class="platform-body"><div class="allow ${e.level}">${allowText(e.level)}</div>${e.reasons.length?"<ul>"+[...new Set(e.reasons)].map(r=>`<li>${reasonHTML(n,r)}</li>`).join("")+"</ul>":"✅ এই platform-এর tagged rules অনুযায়ী problem পাওয়া যায়নি।"}<div class="rule-tags">${PLATFORMS[n].rules.map(chipHTML).join("")}</div></div></div>`;}).join("")+"</div>";
+  lastReport=[
+    "CONTENT VIABILITY REPORT",
+    "As of: "+asOf,
+    "Check timestamp (ISO): "+checkedAt.toISOString(),
+    "Rules version date: "+rulesVersionDate,
+    "Rules note: Community guideline যেকোনো সময় বদলাতে পারে; এই report শুধু উপরের As of সময় ও rules version date অনুযায়ী। Publish-এর ঠিক আগে আবার check করুন।",
+    "Channel: "+($("channel").value.trim()||"-"),
+    "Title: "+(title||"-"),
+    "Platforms: "+platforms,
+    "Language: "+((window.__cvLocale&&window.__cvLocale.lang)||"bn"),
+    "Country/Region: "+((window.__cvLocale&&window.__cvLocale.countryLabel)||"Bangladesh"),
+    "Country rules note: "+((window.__cvLocale&&window.__cvLocale.countryNoteEn)||"Platform rules plus local law of the selected country/region apply."),
+    "Content type: "+$("contentType").value,
+    "Audience: "+$("audience").value,
+    "File: "+fileMeta,
+    "Overall: "+result.textContent,
+    ...cats.map(c=>`${c}: ${status[c].level.toUpperCase()}`),
+    selectedPlatform==="All"?"Platform side-by-side:":"Platform result (শুধু selected):",
+    ...shownPlatforms.map(n=>`- ${n}: ${allowText(platEval[n].level)}${platEval[n].reasons.length?" — "+[...new Set(platEval[n].reasons)].join("; "):" — tagged rules অনুযায়ী OK"}`),
+    "Problem -> Solution:",
+    ...(issues.length?issues.map(i=>`- [${i.cat}] Problem: ${i.problem} | Solution: ${i.fix}`):["- None — সব category OK (green)"]),
+    "Suggestion:",
+    ...(suggestions.length?suggestions.map(x=>"- "+x.text):["- None"]),
+    "Recommendation: Music = YouTube Audio Library / Pixabay Music / Uppbeat free (licence proof রাখুন); Stock photo/video = Pexels / Pixabay / Unsplash; BG remove = remove.bg; Design = Canva free; Voice = নিজের/অনুমতি বা commercial-licence AI voice; Health claim = reliable source + disclaimer.",
+    "Publish plan: 16:9 1920x1080 (YouTube Long/Bilibili), 9:16 1080x1920 (Shorts/Reels/TikTok/Instagram), 1:1 1080x1080 (Facebook square).",
+    "Description: "+(desc||"-"),
+    "Tags: "+(tags||"-"),
+    "Limit: Pre-publish rules/source check only. No Content ID / Rights Manager / private platform database scan. Final platform check required."
+  ].join("\n");
+  $("report").textContent=lastReport;
+  try{localStorage.setItem("contentCheckerLastReport",lastReport);}catch(e){}
+  window.__cvShowAddNew&&window.__cvShowAddNew();
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+/* Go Check click is handled by the standalone window.__goCheck script
+   above (full-screen WORKING overlay + progress steps), which calls
+   runCheck() here. No second listener — it would hide the overlay early. */
+$("sampleBtn").addEventListener("click",()=>{
+  $("channel").value="জীবন যাপন | Jibon Japon";
+  $("title").value="খুশকি দূর করার সহজ ঘরোয়া যত্ন #Shorts";
+  $("description").value="চুলের যত্নে সহজ অভ্যাস ও সতর্কতা।\nSubscribe করুন, Like/Comment/Share করুন। #Shorts #HairCare #Bangla";
+  $("tags").value="#Shorts, #HairCare, #Bangla";
+  document.querySelectorAll("#rules input").forEach(cb=>cb.checked=true);
+  runCheck();
+});
+$("clearBtn").addEventListener("click",()=>location.reload());
+$("copyBtn").addEventListener("click",async()=>{
+  if(!lastReport){alert("আগে Check করুন");return;}
+  try{await navigator.clipboard.writeText(lastReport);alert("Report copy হয়েছে");}catch(e){alert("Copy হয়নি — report preview থেকে manually copy করুন");}
+});
+$("downloadBtn").addEventListener("click",()=>{
+  if(!lastReport){alert("আগে Check করুন");return;}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lastReport],{type:"text/plain;charset=utf-8"}));
+  a.download="content-checker-report.txt";a.click();URL.revokeObjectURL(a.href);
+});
+</script>
+
+<script>
+(function(){
+ const holder=document.getElementById('uploadHolder');
+ const file=document.getElementById('file');
+ if(!holder||!file)return;
+ holder.addEventListener('click',e=>{if(e.target!==file)file.click();});
+ ['dragover','dragenter'].forEach(ev=>holder.addEventListener(ev,e=>{e.preventDefault();holder.classList.add('drag');}));
+ ['dragleave','drop'].forEach(ev=>holder.addEventListener(ev,e=>{e.preventDefault();holder.classList.remove('drag');}));
+ holder.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);file.files=dt.files;file.dispatchEvent(new Event('change',{bubbles:true}));}});
+})();
+</script>
+
+<script>
+/* ===== Content Viability — AI Vision via backend proxy =====
+   NO API keys in this public app: no key input, no key storage, no
+   direct provider calls. Frames go to the backend proxy placeholder
+   below; provider keys live only in the super admin developer
+   backend (Sumon + Nil), hidden from users. */
+(function(){
+"use strict";
+var CATS=[
+ ["sexual","🔞 Sexual element","#d81b60"],
+ ["vulgar","🤬 Vulgar / অশ্লীল ভাষা-ইশারা","#7b1fa2"],
+ ["harmful_destructive","💥 Destructive / Harmful","#e53935"],
+ ["arms_weapons","🔫 Arms / Weapons","#37474f"],
+ ["child_safety","🧒 Child Safety","#00897b"],
+ ["hate_harassment","🚫 Hate / Harassment","#ef6c00"],
+ ["dangerous_acts","⚠️ Dangerous Acts","#f9a825"],
+ ["politics_elections_national","🏛 Politics / Elections / National Issue","#283593"],
+ ["war_extremism_war_crime","🪖 War / Extremism / War Crime","#4e342e"],
+ ["abuse_bullying","🛑 Abuse / Bullying","#ad1457"],
+ ["graphic_violence","🩸 Graphic Violence / Gore","#b71c1c"],
+ ["self_harm","🆘 Self-harm / Suicide Risk","#00695c"],
+ ["spam_scam_deceptive","🎣 Spam / Scam / Deceptive Practice","#e65100"],
+ ["impersonation_privacy","🎭 Impersonation / Privacy","#4527a0"],
+ ["misinformation","🧪 Misinformation / Misleading Claim","#1565c0"],
+ ["regulated_goods","🚭 Regulated / Illegal Goods","#33691e"],
+ ["copyright_visible","© Visible Copyright / Reused Signs","#6a1b9a"]
+];
+function buildPrompt(platform){
+ return "You are a strict but fair pre-publish content-safety checker for "+(platform||"YouTube/Facebook/TikTok")+
+ ". Analyse ONLY the attached image frame(s) from one video/image. Do not identify any person. Audio is not available, so judge vulgarity only from visible text, gestures or scenes.\n"+
+ "Check EVERY category below and return every category key, even when green:\n"+
+ "- sexual: nudity, sexualised posing/clothing, sexual acts.\n"+
+ "- vulgar: visible profane text/gesture, obscene signs.\n"+
+ "- harmful_destructive: destruction, cruelty, encouragement/instructions for harm.\n"+
+ "- arms_weapons: guns, knives, explosives; distinguish toy/news/educational context from glorification, sale, or instructions.\n"+
+ "- child_safety: sexualisation/exploitation risk involving apparent minors or unsafe child situations; if an apparent minor appears in a sexual context mark red, do not describe it in detail, advise stop and report.\n"+
+ "- hate_harassment: hate symbols/slurs, dehumanisation, targeted harassment.\n"+
+ "- dangerous_acts: stunts/challenges or instructions likely to cause injury.\n"+
+ "- politics_elections_national: political/election/national-issue content. Political discussion, criticism, satire, patriotic or news content alone is NOT red; flag election misinformation/manipulation, voter suppression, incitement, deceptive manipulated political media, or sensitive national-symbol misuse only when clearly visible.\n"+
+ "- war_extremism_war_crime: war, violent extremism, terrorist/extremist propaganda or symbols, glorification of war crimes/atrocities, recruitment or instructions. Factual news/history/education/documentary context alone is not red; graphic glorification or propaganda is.\n"+
+ "- abuse_bullying: bullying, coercion, threats, humiliation, animal/human abuse, non-consensual intimate-image signs.\n"+
+ "- graphic_violence: gore, severe injury, corpses, graphic assault or violent detail.\n"+
+ "- self_harm: suicide/self-harm depiction, encouragement, instructions, eating-disorder glorification. Help-seeking/educational context is not red.\n"+
+ "- spam_scam_deceptive: visible scam, fake giveaway/prize, deceptive earning/health promise, fake engagement, misleading before/after or manipulated claim.\n"+
+ "- impersonation_privacy: impersonation/deepfake signs, visible private phone/address/ID/financial data, doxxing. Do not repeat any private data in evidence; say only that private data is visible.\n"+
+ "- misinformation: clearly visible false/misleading medical, financial, election, disaster or news claim. If truth cannot be judged from frames, use yellow and ask for source verification, do not invent facts.\n"+
+ "- regulated_goods: promotion/sale/instructions involving drugs, alcohol, tobacco/vaping, gambling, illegal or regulated goods/services.\n"+
+ "- copyright_visible: visible third-party watermark, channel logo, TV/movie/sports clip signs, reused-content indicators. You cannot verify ownership or library matches from frames; use yellow for clear third-party signs unless context proves licensed/own use, and state that Content ID/Rights Manager still must be checked.\n"+
+ "Normal family, educational, religious, cooking, cartoon, political discussion, news/history and product content is green when no violation is visible. Do not flag ordinary clothing, breastfeeding education, medical education, toy weapons in clearly playful cartoon context, or news-style reporting as red; use yellow only when context is genuinely unclear. A green result means no problem was detected in the sampled frames as of the check time, not a guarantee.\n"+
+ "Reply with ONLY valid JSON, no markdown, in this exact shape:\n"+
+ '{"overall":"green|yellow|red","summary_bn":"one short Bangla summary","categories":{'+
+ CATS.map(function(c){return '"'+c[0]+'":{"level":"green|yellow|red","confidence":0,"evidence":"what is visible, mention frame number, or none seen","fix":"correction in Bangla, or OK"}';}).join(",")+
+ '},"suggestions":["Bangla suggestion"]}';
+}
+function parseAIJson(text){
+ if(!text)throw new Error("AI খালি উত্তর দিয়েছে");
+ var t=String(text).replace(/```json|```/g,"").trim();
+ var a=t.indexOf("{"),b=t.lastIndexOf("}");
+ if(a<0||b<=a)throw new Error("AI উত্তর JSON আকারে আসেনি");
+ var obj=JSON.parse(t.slice(a,b+1));
+ if(!obj.categories)throw new Error("AI উত্তরে categories নেই");
+ return obj;
+}
+var AI_PRIORITY=["gemini","openai","groq","openrouter"]; /* Sumon 14 Dec: Gemini > OpenAI > Groq > OpenRouter (last, charge) */
+async function fallbackTry(queue,tryFn,onFail){
+ var failures=[];
+ for(var i=0;i<queue.length;i++){
+  try{var value=await tryFn(queue[i],i);return {value:value,provider:queue[i],index:i,failures:failures};}
+  catch(e){var f={provider:queue[i],error:(e&&e.message)||String(e)};failures.push(f);if(onFail)onFail(f,i,queue[i+1]||null);}
+ }
+ var err=new Error("সব provider fail করেছে — "+failures.map(function(f){return f.provider+": "+f.error;}).join(" | "));
+ err.failures=failures;throw err;
+}
+window.__viabilityAI={parseAIJson:parseAIJson,buildPrompt:buildPrompt,CATS:CATS,AI_PRIORITY:AI_PRIORITY,fallbackTry:fallbackTry,BACKEND_PROXY_URL:"/api/viability/ai-vision"};
+
+var $=function(id){return document.getElementById(id);};
+var statusEl=$("aiStatus"),btn=$("aiCheckBtn"); if(!btn||!statusEl)return;
+/* Backend proxy placeholder — deploy backend same-origin at this path,
+   or set window.CONTENT_VIABILITY_BACKEND_URL before this script runs.
+   No key is ever read, stored or sent by this public app. */
+var BACKEND_PROXY_URL=window.CONTENT_VIABILITY_BACKEND_URL||"/api/viability/ai-vision";
+/* One-time cleanup: delete any keys the old public version saved in
+   this browser, so no key remains on the user side. Values are never
+   read for use or displayed. */
+try{["gemini","openai","claude","groq","openrouter"].forEach(function(p){
+  sessionStorage.removeItem("viabilityApiKey_"+p);
+  localStorage.removeItem("viabilityApiKey_"+p);
+});}catch(e){}
+/* AI Vision separate upload — main #file থেকে সম্পূর্ণ independent (Sumon 15 Dec).
+   শুধু AI check করলে এখানেই upload; main result/Add New এটাকে ছোঁবে না,
+   AI result-এর পর শুধু এই file সরে গিয়ে AI Add New আসবে। */
+var aiFileEl=$("aiFile");
+function aiFileMeta(f){return f.name+" · "+(f.size/1048576).toFixed(2)+" MB · "+(f.type||"unknown type");}
+if(aiFileEl){
+ aiFileEl.addEventListener("change",function(){
+  var f=aiFileEl.files&&aiFileEl.files[0],info=$("aiFileInfo");
+  if(!f){if(info)info.textContent="AI Vision-এর জন্য video/image বেছে নিন — main upload লাগবে না।";return;}
+  var meta=aiFileMeta(f);if(info)info.textContent=meta+" · metadata পড়া হচ্ছে…";
+  var url=URL.createObjectURL(f);
+  var done=function(w,h){if(info)info.textContent=meta+" · "+w+"×"+h+" · aspect "+(w&&h?(w/h).toFixed(3):"?")+" — এবার AI Vision Check চাপুন।";URL.revokeObjectURL(url);};
+  if(f.type.indexOf("image/")===0){var img=new Image();img.onload=function(){done(img.naturalWidth,img.naturalHeight);};img.onerror=function(){if(info)info.textContent=meta;URL.revokeObjectURL(url);};img.src=url;}
+  else if(f.type.indexOf("video/")===0){var v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=function(){done(v.videoWidth,v.videoHeight);};v.onerror=function(){if(info)info.textContent=meta;URL.revokeObjectURL(url);};v.src=url;}
+  else if(info)info.textContent=meta;
+ });
+ var aiHolder=$("aiUploadHolder");
+ if(aiHolder){
+  ["dragover","dragenter"].forEach(function(ev){aiHolder.addEventListener(ev,function(e){e.preventDefault();aiHolder.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(ev){aiHolder.addEventListener(ev,function(e){e.preventDefault();aiHolder.classList.remove("drag");});});
+  aiHolder.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){try{var dt=new DataTransfer();dt.items.add(f);aiFileEl.files=dt.files;}catch(err){}aiFileEl.dispatchEvent(new Event("change",{bubbles:true}));}});
+ }
+}
+window.__cvShowAIAddNew=function(){
+ if(!aiFileEl||!(aiFileEl.files&&aiFileEl.files.length))return false;
+ aiFileEl.value="";
+ var h=$("aiUploadHolder"),b=$("aiAddNewBox");
+ if(h)h.hidden=true;if(b)b.hidden=false;
+ return true;
+};
+var aiAddNewBtn=$("aiAddNewBtn");
+if(aiAddNewBtn)aiAddNewBtn.addEventListener("click",function(){
+ var h=$("aiUploadHolder"),b=$("aiAddNewBox");
+ if(b)b.hidden=true;if(h)h.hidden=false;
+ if(aiFileEl)aiFileEl.value="";
+ var info=$("aiFileInfo");if(info)info.textContent="নতুন AI check-এর জন্য video/image দিন — main upload লাগবে না। File browser-এই থাকে।";
+ if(h)h.scrollIntoView({behavior:"smooth",block:"center"});
+});
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setStatus(msg,cls){statusEl.textContent=msg;statusEl.className="ai-status "+(cls||"");}
+var PROVIDER_LABELS={gemini:"Gemini",openai:"OpenAI",claude:"Claude",groq:"Groq",openrouter:"OpenRouter"};
+function drawToJpeg(source,w,h){
+ var max=768,scale=Math.min(1,max/Math.max(w,h));
+ var c=document.createElement("canvas");
+ c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+ c.getContext("2d").drawImage(source,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",0.82);
+}
+function loadImageFrame(file){
+ return new Promise(function(resolve,reject){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){try{resolve([{dataUrl:drawToJpeg(img,img.naturalWidth,img.naturalHeight),label:"Image"}]);}catch(e){reject(e);}URL.revokeObjectURL(url);};
+  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("Image পড়া যায়নি"));};
+  img.src=url;
+ });
+}
+function seekVideo(v,t){
+ return new Promise(function(resolve){
+  var done=false,to=setTimeout(function(){if(!done){done=true;resolve();}},4000);
+  v.addEventListener("seeked",function h(){v.removeEventListener("seeked",h);if(!done){done=true;clearTimeout(to);resolve();}});
+  try{v.currentTime=t;}catch(e){clearTimeout(to);resolve();}
+ });
+}
+function loadVideoFrames(file,count){
+ return new Promise(function(resolve,reject){
+  var url=URL.createObjectURL(file),v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.preload="auto";v.src=url;
+  v.onerror=function(){URL.revokeObjectURL(url);reject(new Error("Video পড়া যায়নি — অন্য format (mp4) দিয়ে চেষ্টা করুন"));};
+  v.onloadedmetadata=async function(){
+   try{
+    var dur=isFinite(v.duration)&&v.duration>0?v.duration:0;
+    var fracs=count===5?[0.08,0.28,0.5,0.72,0.92]:[0.1,0.5,0.9];
+    var frames=[];
+    for(var i=0;i<fracs.length;i++){
+     if(dur)await seekVideo(v,Math.min(dur-0.05,dur*fracs[i]));
+     frames.push({dataUrl:drawToJpeg(v,v.videoWidth||640,v.videoHeight||360),
+       label:"Frame "+(i+1)+(dur?" · "+(dur*fracs[i]).toFixed(1)+"s":"")});
+    }
+    URL.revokeObjectURL(url);resolve(frames);
+   }catch(e){URL.revokeObjectURL(url);reject(e);}
+  };
+ });
+}
+async function extractFrames(file,count){
+ if(file.type.indexOf("image/")===0)return loadImageFrame(file);
+ if(file.type.indexOf("video/")===0)return loadVideoFrames(file,count);
+ throw new Error("শুধু video বা image file দেওয়া যাবে");
+}
+async function callBackendProxy(prompt,frames,platform){
+ var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();},120000);
+ try{
+  var res;
+  try{
+   res=await fetch(BACKEND_PROXY_URL,{
+    method:"POST",signal:ctrl.signal,
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({platform:platform,prompt:prompt,priority:AI_PRIORITY,
+     frames:frames.map(function(f){return f.dataUrl;})})});
+  }catch(e){
+   if(e&&e.name==="AbortError")throw e;
+   throw new Error("Backend proxy এখনো connect হয়নি — super admin developer backend deploy হলে AI Vision চলবে। Public app-এ key দেওয়ার ব্যবস্থা নেই।");
+  }
+  var data=await res.json().catch(function(){return null;});
+  if(!res.ok||!data){
+   throw new Error((data&&data.error)||"Backend proxy এখনো connect হয়নি (HTTP "+res.status+") — super admin developer backend deploy হলে AI Vision চলবে।");
+  }
+  var obj=data.result||(data.text?parseAIJson(data.text):null);
+  if(!obj||!obj.categories)throw new Error("Backend থেকে ঠিকমতো AI result আসেনি");
+  return {obj:obj,provider:data.provider||"backend",model:data.model||"",failures:data.failures||[]};
+ }finally{clearTimeout(timer);}
+}
+function levelOf(x){x=String(x||"").toLowerCase();return x==="red"?"red":x==="yellow"?"yellow":"green";}
+function formatAsOfAI(date){
+ var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(date);
+ var v={};parts.forEach(function(x){v[x.type]=x.value;});
+ return v.day+"/"+v.month+"/"+v.year+" - "+v.hour+":"+v.minute+" "+String(v.dayPeriod||"").toUpperCase()+" (Asia/Dhaka)";
+}
+function renderResult(obj,provider,model){
+ var checkedAt=new Date(),asOf=formatAsOfAI(checkedAt);
+ var rulesEl=$("rulesVersion"),rulesVersionDate=rulesEl?rulesEl.textContent.trim():"14/12/2026";
+ var overall=levelOf(obj.overall);
+ var order={green:0,yellow:1,red:2};
+ CATS.forEach(function(c){var l=levelOf(obj.categories[c[0]]&&obj.categories[c[0]].level);if(order[l]>order[overall])overall=l;});
+ var label=overall==="red"?"🔴 RED ALERT — fix না করে publish নয়":overall==="yellow"?"🟡 CHECK — নিচের হলুদ block গুলো দেখুন":"🟢 GREEN PASS — frame-এ সমস্যা দেখা যায়নি";
+ var html='<div class="ai-overall '+overall+'">'+label+'</div>';
+ html+='<p class="small" style="margin-top:8px;text-align:center;font-weight:700">As of: '+esc(asOf)+' · Rules version date: '+esc(rulesVersionDate)+'</p>';
+ if(obj.summary_bn)html+='<p class="hint" style="margin-top:10px;text-align:center"><b>'+esc(obj.summary_bn)+'</b><br><span class="small">'+esc(provider)+" · "+esc(model)+'</span></p>';
+ html+='<div class="ai-blocks">';
+ CATS.forEach(function(c){
+  var d=obj.categories[c[0]]||{},l=levelOf(d.level);
+  var pill=l==="red"?"🔴 RED":l==="yellow"?"🟡 CHECK":"✅ OK";
+  html+='<div class="ai-block '+l+'"><div class="ps-head"><span>'+c[1]+'</span><span class="pill '+l+'">'+pill+(d.confidence!=null?" · "+esc(d.confidence)+"%":"")+'</span></div>'+
+   '<div class="ps-cols"><div class="ps-problem"><b>🔎 যা দেখা গেছে</b><br>'+esc(d.evidence||"কিছু দেখা যায়নি")+'</div>'+
+   '<div class="ps-solution"><b>🛠 Solution</b><br>'+esc(d.fix||(l==="green"?"OK — কিছু করতে হবে না":"Publish-এর আগে ঠিক করুন"))+'</div></div></div>';
+ });
+ html+='</div>';
+ if(obj.suggestions&&obj.suggestions.length){
+  html+='<div class="reco" style="margin-top:12px"><div class="reco-head">⭐ AI Suggestion</div><div class="reco-body"><ul style="margin:0;padding-left:20px;line-height:1.7">'+
+   obj.suggestions.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div></div>";
+ }
+ $("aiResult").innerHTML=html;
+ var lines=["AI Vision Check ("+provider+" · "+model+"): "+label,
+  "As of: "+asOf,
+  "Check timestamp (ISO): "+checkedAt.toISOString(),
+  "Rules version date: "+rulesVersionDate,
+  "Rules note: Community guideline যেকোনো সময় বদলাতে পারে; এই AI result শুধু উপরের As of সময়, sampled frame ও rules version date অনুযায়ী। Publish-এর ঠিক আগে আবার check করুন।"];
+ if(obj.summary_bn)lines.push(obj.summary_bn);
+ CATS.forEach(function(c){var d=obj.categories[c[0]]||{};lines.push("- "+c[1]+": "+levelOf(d.level).toUpperCase()+" — "+(d.evidence||"")+" | Fix: "+(d.fix||"OK"));});
+ try{localStorage.setItem("contentViabilityLastAIReport",lines.join("\n"));}catch(e){}
+ var rep=$("report");
+ if(rep&&rep.textContent&&rep.textContent.indexOf("Check করার পর")!==0)rep.textContent+="\n\n"+lines.join("\n");
+ return overall;
+}
+btn.addEventListener("click",async function(){
+ var aiFile=aiFileEl&&aiFileEl.files&&aiFileEl.files[0];
+ var fileEl=$("file"),mainFile=fileEl&&fileEl.files&&fileEl.files[0];
+ var file=aiFile||mainFile,usedAIUpload=!!aiFile;
+ if(!file){setStatus("⚠️ আগে 🤖 AI Vision-এর আলাদা Upload holder-এ video/image দিন — শুধু AI check-এর জন্য main upload লাগবে না।","err");var ah=$("aiUploadHolder");if(ah)ah.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ btn.disabled=true;btn.textContent="⏳ WORKING… frame বের করা হচ্ছে";
+ $("aiResult").innerHTML="";$("frameStrip").innerHTML="";
+ try{
+  setStatus("⏳ WORKING… video থেকে frame বের করা হচ্ছে, অপেক্ষা করুন।","working");
+  var frames=await extractFrames(file,parseInt($("aiFrames").value,10)||3);
+  $("frameStrip").innerHTML=frames.map(function(f){return '<figure><img src="'+f.dataUrl+'" alt="'+esc(f.label)+'"><figcaption>'+esc(f.label)+'</figcaption></figure>';}).join("");
+  var platform=$("platformSelect")?$("platformSelect").value:"All";
+  var prompt=buildPrompt(platform==="All"?"YouTube/Facebook/TikTok/Instagram/Bilibili":platform);
+  setStatus("⏳ WORKING… "+frames.length+"টি frame backend proxy-তে পাঠানো হয়েছে — backend priority অনুযায়ী Gemini → OpenAI → Groq → OpenRouter চালাবে, সব guideline category check চলছে।","working");
+  btn.textContent="⏳ WORKING… AI check চলছে";
+  var outcome=await callBackendProxy(prompt,frames,platform);
+  var provider=outcome.provider,model=outcome.model,obj=outcome.obj;
+  var overall=renderResult(obj,PROVIDER_LABELS[provider]||provider,model);
+  var failures=outcome.failures||[];
+  var trail=failures.length?(" Auto fallback: "+failures.map(function(f){return (PROVIDER_LABELS[f.provider]||f.provider)+" fail";}).join(" → ")+" → "+(PROVIDER_LABELS[provider]||provider)+" success।"):(" Provider: "+(PROVIDER_LABELS[provider]||provider)+" (backend priority অনুযায়ী প্রথম সফল)।");
+  var note=document.createElement("div");note.className="priority-note";note.textContent="🎯"+trail+" Priority: Gemini → OpenAI → Groq → OpenRouter।";
+  var aiRes=$("aiResult");if(aiRes)aiRes.insertBefore(note,aiRes.firstChild);
+  var repEl=$("report");if(repEl&&repEl.textContent)repEl.textContent+="\nAI provider trail:"+trail;
+  setStatus((overall==="green"?"✅ AI Vision Check শেষ — GREEN PASS।":overall==="yellow"?"🟡 AI Vision Check শেষ — হলুদ block গুলো দেখুন।":"🔴 AI Vision Check শেষ — RED block fix না করে publish নয়।")+trail,overall==="red"?"err":overall==="yellow"?"working":"ok");
+  if(usedAIUpload){if(window.__cvShowAIAddNew)window.__cvShowAIAddNew();}
+  else if(window.__cvShowAddNew)window.__cvShowAddNew();
+  $("aiResult").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){
+  setStatus("🔴 AI check হয়নি: "+(e&&e.name==="AbortError"?"সময় বেশি লেগেছে (120s) — আবার চেষ্টা করুন":(e&&e.message)||e),"err");
+ }finally{
+  btn.disabled=false;btn.textContent="🤖 AI Vision Check করুন";
+ }
+});
+})();
+</script>
+
+<script>
+/* Language translator + country/region selector (Sumon 14 Dec).
+   Core UI strings: Bangla / English / Hindi / Urdu full dictionary.
+   Other world languages are selectable; core strings fall back to English
+   until their dictionary is added (note shown in the UI). */
+(function(){
+var I18N={
+bn:{title:"Content Viability",sub:"Publish-এর আগে YouTube + Facebook rules, copyright source, writing, music, voice, image ও video check করে <b>Green Pass</b> অথবা <b>Red Alert</b> দেবে। Green হলে size/shape অনুযায়ী সব platform-এর publish plan তৈরি হবে।",upload:"📤 Content Upload",uploadHolder:"Upload holder — video / image drag & drop করুন, অথবা click করুন",fileStay:"File browser-এই থাকে — কোথাও upload / save হয় না।",selectPlatform:"Select Platform",goCheck:"▶ Go Check",addNew:"➕ Add New — নতুন content",addNewNote:"✅ Result হয়ে গেছে — upload file auto সরিয়ে দেওয়া হয়েছে। Result নিচে আছে।",aiVision:"🤖 AI Vision Check — আসল frame পড়ে check",result:"Result",resultHint:"Category অনুযায়ী image, video, voice, music ও writing-এর অবস্থা।",notChecked:"Check এখনো হয়নি",reco:"⭐ Recommendation — আমাদের plus point",copy:"Report copy",download:"Report download",publishPlan:"Publish Plan — Size / Shape",dailyRules:"Daily Rules Update",reportPreview:"Report Preview",language:"🌐 Language / ভাষা",country:"🌍 Country / Region",fallback:"এই ভাষার পুরো dictionary এখনো যোগ হয়নি — core লেখা English-এ দেখাবে, বিস্তারিত report Bangla/English-এ থাকবে।",countryExtra:"অতিরিক্ত দেশ/অঞ্চলের নিয়ম"},
+en:{title:"Content Viability",sub:"Before publishing, checks YouTube + Facebook rules, copyright source, writing, music, voice, image and video, then gives a <b>Green Pass</b> or <b>Red Alert</b>. On Green, a publish plan is prepared for every platform by size/shape.",upload:"📤 Content Upload",uploadHolder:"Upload holder — drag & drop a video / image, or click",fileStay:"The file stays in your browser — it is not uploaded or saved anywhere.",selectPlatform:"Select Platform",goCheck:"▶ Go Check",addNew:"➕ Add New",addNewNote:"✅ Result is ready — the uploaded file was removed automatically. The result is below.",aiVision:"🤖 AI Vision Check — reads real frames",result:"Result",resultHint:"Status of image, video, voice, music and writing by category.",notChecked:"Not checked yet",reco:"⭐ Recommendation — our plus point",copy:"Copy report",download:"Download report",publishPlan:"Publish Plan — Size / Shape",dailyRules:"Daily Rules Update",reportPreview:"Report Preview",language:"🌐 Language",country:"🌍 Country / Region",fallback:"Full dictionary for this language is not added yet — core text shows in English; the detailed report stays in Bangla/English.",countryExtra:"Extra country/region rules"},
+hi:{title:"Content Viability",sub:"Publish करने से पहले YouTube + Facebook rules, copyright source, writing, music, voice, image और video check करके <b>Green Pass</b> या <b>Red Alert</b> देगा। Green होने पर size/shape के अनुसार सभी platform का publish plan बनेगा।",upload:"📤 Content Upload",uploadHolder:"Upload holder — video / image drag & drop करें, या click करें",fileStay:"File आपके browser में ही रहती है — कहीं upload / save नहीं होती।",selectPlatform:"Platform चुनें",goCheck:"▶ Go Check",addNew:"➕ Add New — नया content",addNewNote:"✅ Result हो गया — upload file auto हटा दी गई। Result नीचे है।",aiVision:"🤖 AI Vision Check — असली frame पढ़कर check",result:"Result (परिणाम)",resultHint:"Category के अनुसार image, video, voice, music और writing की स्थिति।",notChecked:"अभी check नहीं हुआ",reco:"⭐ Recommendation — हमारा plus point",copy:"Report copy करें",download:"Report download करें",publishPlan:"Publish Plan — Size / Shape",dailyRules:"Daily Rules Update",reportPreview:"Report Preview",language:"🌐 भाषा / Language",country:"🌍 देश / क्षेत्र",fallback:"इस भाषा की पूरी dictionary अभी नहीं जोड़ी गई — core text English में दिखेगा; विस्तृत report Bangla/English में रहेगा।",countryExtra:"अतिरिक्त देश/क्षेत्र नियम"},
+ur:{title:"Content Viability",sub:"Publish کرنے سے پہلے YouTube + Facebook rules، copyright source، writing، music، voice، image اور video check کر کے <b>Green Pass</b> یا <b>Red Alert</b> دے گا۔ Green ہونے پر size/shape کے مطابق تمام platform کا publish plan بنے گا۔",upload:"📤 Content Upload",uploadHolder:"Upload holder — video / image drag & drop کریں، یا click کریں",fileStay:"File آپ کے browser میں ہی رہتی ہے — کہیں upload / save نہیں ہوتی۔",selectPlatform:"Platform منتخب کریں",goCheck:"▶ Go Check",addNew:"➕ Add New — نیا content",addNewNote:"✅ Result ہو گیا — upload file auto ہٹا دی گئی۔ Result نیچے ہے۔",aiVision:"🤖 AI Vision Check — اصل frame پڑھ کر check",result:"Result (نتیجہ)",resultHint:"Category کے مطابق image، video، voice، music اور writing کی حالت۔",notChecked:"ابھی check نہیں ہوا",reco:"⭐ Recommendation — ہمارا plus point",copy:"Report copy کریں",download:"Report download کریں",publishPlan:"Publish Plan — Size / Shape",dailyRules:"Daily Rules Update",reportPreview:"Report Preview",language:"🌐 زبان / Language",country:"🌍 ملک / علاقہ",fallback:"اس زبان کی مکمل dictionary ابھی شامل نہیں — core text English میں دکھے گا؛ تفصیلی report Bangla/English میں رہے گا۔",countryExtra:"اضافی ملک/علاقے کے قوانین"}
+};
+var COUNTRY_NOTES={
+BD:{en:"Bangladesh: platform rules plus Bangladesh law apply. Avoid content that breaks local law (defamation, religious sentiment, national security, gambling promotion).",bn:"বাংলাদেশ: platform rules-এর পাশাপাশি বাংলাদেশের আইন প্রযোজ্য। স্থানীয় আইন ভাঙে এমন content এড়ান (মানহানি, ধর্মীয় অনুভূতি, জাতীয় নিরাপত্তা, জুয়ার প্রচার)।"},
+EU:{en:"EU extra rules: GDPR privacy (faces/personal data), Digital Services Act, stricter hate-speech and copyright rules, AI transparency/disclosure, consumer/advertising disclosure. Some content allowed elsewhere can be removed or age-restricted in the EU.",bn:"EU-তে অতিরিক্ত নিয়ম: GDPR privacy (মুখ/ব্যক্তিগত তথ্য), Digital Services Act, কঠোর hate-speech ও copyright নিয়ম, AI disclosure, বিজ্ঞাপন disclosure। অন্য জায়গায় চললেও EU-তে remove/age-restrict হতে পারে।"},
+AU:{en:"Australia extra rules: Online Safety Act (age-restricted and harmful content), strict defamation law, consumer law for ads/claims, copyright. The eSafety Commissioner can require removal.",bn:"Australia-তে অতিরিক্ত নিয়ম: Online Safety Act (age-restricted ও harmful content), কঠোর মানহানি আইন, বিজ্ঞাপন/দাবির ক্ষেত্রে consumer law, copyright। eSafety Commissioner remove করতে বলতে পারে।"},
+GB:{en:"UK extra rules: Online Safety Act, strict defamation and privacy law, ASA advertising disclosure, copyright. Age assurance rules are stricter for adult content.",bn:"UK-তে অতিরিক্ত নিয়ম: Online Safety Act, কঠোর মানহানি ও privacy আইন, বিজ্ঞাপন disclosure, copyright।"},
+DE:{en:"Germany (EU + local): NetzDG hate-speech removal deadlines, strict privacy/personality rights, advertising labelling (Werbung), youth protection.",bn:"Germany (EU + স্থানীয়): hate-speech দ্রুত remove, কঠোর privacy অধিকার, বিজ্ঞাপন labelling, youth protection।"},
+FR:{en:"France (EU + local): strict privacy/image rights, hate-speech law, advertising and influencer disclosure, secularism-related sensitivities.",bn:"France (EU + স্থানীয়): কঠোর privacy/image অধিকার, hate-speech আইন, বিজ্ঞাপন disclosure।"},
+US:{en:"USA extra rules: COPPA for kids' content/data, FTC ad/sponsored disclosure, DMCA copyright, state privacy laws. Political/election ads need authorisation.",bn:"USA-তে অতিরিক্ত নিয়ম: বাচ্চাদের content-এ COPPA, বিজ্ঞাপন disclosure (FTC), DMCA copyright, state privacy আইন।"},
+CA:{en:"Canada extra rules: privacy law (PIPEDA), anti-spam law, advertising disclosure, French-language requirements in Quebec.",bn:"Canada-তে অতিরিক্ত নিয়ম: privacy আইন, anti-spam, বিজ্ঞাপন disclosure, Quebec-এ French ভাষার শর্ত।"},
+NZ:{en:"New Zealand extra rules: Harmful Digital Communications Act, privacy, advertising standards, copyright.",bn:"New Zealand-এ অতিরিক্ত নিয়ম: harmful communication আইন, privacy, বিজ্ঞাপন মান, copyright।"},
+IN:{en:"India extra rules: IT Rules (grievance/takedown), intermediary compliance, advertising disclosure, sensitive religious/political content is closely watched.",bn:"India-তে অতিরিক্ত নিয়ম: IT Rules (অভিযোগ/takedown), বিজ্ঞাপন disclosure, ধর্মীয়/রাজনৈতিক content-এ বাড়তি নজর।"},
+PK:{en:"Pakistan extra rules: PECA cybercrime law, religious/blasphemy sensitivities are very strict, local takedown orders apply.",bn:"Pakistan-এ অতিরিক্ত নিয়ম: PECA আইন, ধর্মীয় বিষয়ে খুব কঠোর, স্থানীয় takedown প্রযোজ্য।"},
+NP:{en:"Nepal: platform rules plus Nepal law (defamation, religious/social harmony, election rules).",bn:"Nepal: platform rules-এর পাশাপাশি স্থানীয় আইন (মানহানি, সামাজিক সম্প্রীতি, নির্বাচনী নিয়ম)।"},
+LK:{en:"Sri Lanka: platform rules plus local law (defamation, religious harmony, online safety rules).",bn:"Sri Lanka: platform rules-এর পাশাপাশি স্থানীয় আইন (মানহানি, ধর্মীয় সম্প্রীতি, online safety)।"},
+ID:{en:"Indonesia extra rules: ITE electronic information law, strict morality/religious sensitivities, local content takedown.",bn:"Indonesia-তে অতিরিক্ত নিয়ম: ITE আইন, নৈতিকতা/ধর্মীয় বিষয়ে কঠোর, স্থানীয় takedown।"},
+MY:{en:"Malaysia extra rules: strict religious/racial harmony rules, defamation, advertising and halal claims.",bn:"Malaysia-তে অতিরিক্ত নিয়ম: ধর্মীয়/জাতিগত সম্প্রীতি, মানহানি, বিজ্ঞাপন ও halal দাবি।"},
+SG:{en:"Singapore extra rules: POFMA falsehood law, racial/religious harmony, strict defamation, advertising disclosure.",bn:"Singapore-এ অতিরিক্ত নিয়ম: ভুয়া তথ্য আইন (POFMA), জাতিগত/ধর্মীয় সম্প্রীতি, কঠোর মানহানি।"},
+AE:{en:"UAE extra rules: very strict morality, religious and national sensitivities; cybercrime law covers defamation and rumours.",bn:"UAE-তে অতিরিক্ত নিয়ম: নৈতিকতা, ধর্মীয় ও জাতীয় বিষয়ে খুব কঠোর; মানহানি/গুজবে cybercrime আইন।"},
+SA:{en:"Saudi Arabia extra rules: very strict religious/morality rules, anti-cybercrime law, advertising licence for sponsored content.",bn:"Saudi Arabia-তে অতিরিক্ত নিয়ম: ধর্মীয়/নৈতিকতায় খুব কঠোর, cybercrime আইন, sponsored content-এ licence।"},
+GLOBAL:{en:"Global: platform rules apply everywhere, and each viewer's country law can still cause removal, age-restriction or geo-blocking. When in doubt, follow the strictest target country.",bn:"Global: platform rules সব জায়গায় প্রযোজ্য, আর প্রতিটি দর্শকের দেশের আইনে remove/age-restrict/geo-block হতে পারে। সন্দেহ হলে সবচেয়ে কঠোর target country-র নিয়ম মানুন।"}
+};
+var RTL={ur:1,ar:1,fa:1,ps:1,he:1};
+function t(lang,key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||I18N.bn[key]||key;}
+function initialValues(key){return Object.keys(I18N).map(function(l){return I18N[l][key];});}
+function applyLocale(){
+  var langSel=document.getElementById('langSelect'), ctrySel=document.getElementById('countrySelect');
+  if(!langSel||!ctrySel)return;
+  var lang=langSel.value||'bn', country=ctrySel.value||'BD';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=RTL[lang]?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(el.getAttribute('data-i18n-guard')==='initial'&&initialValues(key).indexOf(el.textContent.trim())===-1)return;
+    el.textContent=t(lang,key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    el.innerHTML=t(lang,el.getAttribute('data-i18n-html'));
+  });
+  var note=COUNTRY_NOTES[country]||COUNTRY_NOTES.GLOBAL;
+  var noteText=(lang==='bn'&&note.bn)?note.bn:note.en;
+  var countryLabel=ctrySel.options[ctrySel.selectedIndex]?ctrySel.options[ctrySel.selectedIndex].text:country;
+  var box=document.getElementById('countryRulesNote');
+  if(box){
+    box.textContent='🌍 '+t(lang,'countryExtra')+' — '+countryLabel+': '+noteText+(I18N[lang]?'':' '+t(lang,'fallback'));
+  }
+  window.__cvLocale={lang:lang,country:country,countryLabel:countryLabel,countryNoteEn:note.en};
+  try{localStorage.setItem('cvLang',lang);localStorage.setItem('cvCountry',country);}catch(e){}
+}
+function initLocale(){
+  var langSel=document.getElementById('langSelect'), ctrySel=document.getElementById('countrySelect');
+  if(!langSel||!ctrySel)return;
+  try{
+    var savedLang=localStorage.getItem('cvLang'), savedCountry=localStorage.getItem('cvCountry');
+    if(savedLang&&[].some.call(langSel.options,function(o){return o.value===savedLang;}))langSel.value=savedLang;
+    if(savedCountry&&[].some.call(ctrySel.options,function(o){return o.value===savedCountry;}))ctrySel.value=savedCountry;
+  }catch(e){}
+  langSel.addEventListener('change',applyLocale);
+  ctrySel.addEventListener('change',applyLocale);
+  applyLocale();
+}
+window.__cvI18n={dict:I18N,countryNotes:COUNTRY_NOTES,apply:applyLocale,t:t};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLocale);else initLocale();
+})();
+</script>
+
+<script>
+/* ===== 1-Click Resize (16:9 <-> 9:16 vice-versa fit, separate upload) + Google Trends tag suggestion =====
+   Resize runs fully in the browser: image via canvas PNG, video via canvas
+   captureStream + MediaRecorder at high bitrate (realtime). Fit mode never
+   crops the main frame (blur/pad background). Trends = public links only,
+   no scraping/API. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* --- pure fit/crop geometry (testable) --- */
+function fitRect(sw,sh,W,H,mode){
+  var scale=(mode==="crop")?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
+  var w=Math.round(sw*scale),h=Math.round(sh*scale);
+  return {x:Math.round((W-w)/2),y:Math.round((H-h)/2),w:w,h:h,scale:scale,cropped:(mode==="crop"&&(w>W||h>H))};
+}
+window.__cvResizeFitRect=fitRect;
+function ratioLabel(W,H){var a=W,b=H;while(b){var r=a%b;a=b;b=r;}var g=a||1;return (W/g)+":"+(H/g);}
+function swappedTargetValue(v){var p=String(v).split("x");return p.length===2?p[1]+"x"+p[0]:v;}
+function targetForSource(w,h){if(w>h)return "1080x1920";if(h>w)return "1920x1080";return "1080x1080";}
+window.__cvResizeRatioLabel=ratioLabel;
+window.__cvResizeSwappedTarget=swappedTargetValue;
+window.__cvResizeTargetForSource=targetForSource;
+
+function drawFitted(ctx,src,sw,sh,W,H,mode){
+  ctx.save();
+  ctx.fillStyle="#111111";ctx.fillRect(0,0,W,H);
+  if(mode==="blur"){
+    var cover=fitRect(sw,sh,W,H,"crop");
+    try{ctx.filter="blur(48px) brightness(0.82) saturate(1.15)";}catch(e){}
+    /* draw slightly larger so blurred edges do not show transparency */
+    ctx.drawImage(src,cover.x-60,cover.y-60,cover.w+120,cover.h+120);
+    try{ctx.filter="none";}catch(e){}
+  }
+  var r=fitRect(sw,sh,W,H,mode==="crop"?"crop":"fit");
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(src,r.x,r.y,r.w,r.h);
+  ctx.restore();
+  return r;
+}
+
+var resizeBtn=$("resizeBtn");
+if(resizeBtn){
+  var statusEl=$("resizeStatus"),dlEl=$("resizeDownload"),cancelBtn=$("resizeCancel"),preview=$("resizePreview");
+  var converting=false,cancelled=false,activeVideo=null,activeRecorder=null;
+  function setRStatus(msg,cls){statusEl.textContent=msg;statusEl.className="ai-status "+(cls||"");}
+  function targetSize(){var v=$("resizeTarget").value.split("x");return {W:parseInt(v[0],10),H:parseInt(v[1],10)};}
+  function currentFile(){var rf=$("resizeFile");if(rf&&rf.files&&rf.files[0])return rf.files[0];var f=$("file");return f&&f.files&&f.files[0];}
+  function updateResizeUI(){
+    var t=targetSize();
+    if(!converting)resizeBtn.textContent="📐 1 Click-এ "+ratioLabel(t.W,t.H)+" ("+t.W+"×"+t.H+") Resize / Convert করুন";
+    document.querySelectorAll(".resize-dir-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-target")===$("resizeTarget").value);});
+  }
+  function setResizeTarget(v){var sel=$("resizeTarget");if([].some.call(sel.options,function(o){return o.value===v;}))sel.value=v;updateResizeUI();drawPreview();}
+  var lastDownloadUrl=null;
+  function offerDownload(blob,name){
+    /* Manual only: prepare the download button, never auto-click it. */
+    if(lastDownloadUrl)URL.revokeObjectURL(lastDownloadUrl);
+    lastDownloadUrl=URL.createObjectURL(blob);
+    dlEl.href=lastDownloadUrl;dlEl.download=name;dlEl.hidden=false;dlEl.style.display="block";
+    dlEl.textContent="⬇ Download করুন — "+name+" ("+(blob.size/1048576).toFixed(2)+" MB)";
+  }
+  function baseName(file){return (file.name||"content").replace(/\.[^.]+$/,"");}
+
+  function drawPreview(){
+    var t=targetSize(),mode=$("resizeMode").value;
+    updateResizeUI();
+    var maxDim=(t.W===t.H)?240:320,scale=Math.min(maxDim/t.W,maxDim/t.H);
+    preview.width=Math.round(t.W*scale);preview.height=Math.round(t.H*scale);
+    preview.style.aspectRatio=t.W+"/"+t.H;
+    preview.style.width="min("+preview.width+"px,92vw)";
+    var cap=$("resizePreviewCaption");if(cap)cap.textContent="Preview — actual "+ratioLabel(t.W,t.H)+" ratio, ছোট size-এ (creator-এর আন্দাজের জন্য)";
+    var file=currentFile();if(!file||converting)return;
+    var ctx=preview.getContext("2d");
+    if(file.type.indexOf("image/")===0){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){drawFitted(ctx,img,img.naturalWidth,img.naturalHeight,preview.width,preview.height,mode);URL.revokeObjectURL(url);};
+      img.src=url;
+    }else if(file.type.indexOf("video/")===0){
+      var vurl=URL.createObjectURL(file),v=document.createElement("video");
+      v.muted=true;v.playsInline=true;v.preload="metadata";v.src=vurl;
+      v.onloadeddata=function(){try{v.currentTime=Math.min(0.5,(v.duration||1)/2);}catch(e){}};
+      v.onseeked=function(){drawFitted(ctx,v,v.videoWidth,v.videoHeight,preview.width,preview.height,mode);URL.revokeObjectURL(vurl);};
+    }
+  }
+  var fileEl=$("file");if(fileEl)fileEl.addEventListener("change",drawPreview);
+  $("resizeTarget").addEventListener("change",drawPreview);
+  $("resizeMode").addEventListener("change",drawPreview);
+  document.querySelectorAll(".resize-dir-btn").forEach(function(b){b.addEventListener("click",function(){setResizeTarget(b.getAttribute("data-target"));});});
+  var swapBtn=$("resizeSwap");if(swapBtn)swapBtn.addEventListener("click",function(){setResizeTarget(swappedTargetValue($("resizeTarget").value));});
+  var resizeFileEl=$("resizeFile"),resizeHolder=$("resizeUploadHolder");
+  function onResizeFile(){
+    var f=resizeFileEl&&resizeFileEl.files&&resizeFileEl.files[0],info=$("resizeFileInfo");
+    if(!f){if(info)info.textContent="Resize-এর আলাদা Upload holder খালি — শুধু resize করলে এখানেই video/image দিন, main upload লাগবে না।";drawPreview();return;}
+    var meta=f.name+" · "+(f.size/1048576).toFixed(2)+" MB · "+(f.type||"file");
+    if(info)info.textContent=meta+" · size পড়া হচ্ছে…";
+    var url=URL.createObjectURL(f);
+    function done(w,h){
+      URL.revokeObjectURL(url);
+      if(w&&h){
+        var target=targetForSource(w,h),t=target.split("x");
+        if(info)info.textContent=meta+" · "+w+"×"+h+" ("+ratioLabel(w,h)+") → target "+ratioLabel(+t[0],+t[1])+" ("+t[0]+"×"+t[1]+") auto সাজানো হয়েছে — vice versa চাইলে অন্য size button চাপুন।";
+        setResizeTarget(target);
+        setRStatus("✅ File ready — "+w+"×"+h+" ("+ratioLabel(w,h)+") থেকে "+ratioLabel(+t[0],+t[1])+" ("+t[0]+"×"+t[1]+") fit হবে। Preview দেখে 1 Click button চাপুন।","ok");
+      }else{drawPreview();}
+    }
+    if(f.type.indexOf("image/")===0){var img=new Image();img.onload=function(){done(img.naturalWidth,img.naturalHeight);};img.onerror=function(){done(0,0);};img.src=url;}
+    else if(f.type.indexOf("video/")===0){var v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=function(){done(v.videoWidth,v.videoHeight);};v.onerror=function(){done(0,0);};v.src=url;}
+    else done(0,0);
+  }
+  if(resizeFileEl)resizeFileEl.addEventListener("change",onResizeFile);
+  if(resizeHolder&&resizeFileEl){
+    ["dragover","dragenter"].forEach(function(ev){resizeHolder.addEventListener(ev,function(e){e.preventDefault();resizeHolder.classList.add("drag");});});
+    ["dragleave","drop"].forEach(function(ev){resizeHolder.addEventListener(ev,function(e){e.preventDefault();resizeHolder.classList.remove("drag");});});
+    resizeHolder.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){try{var dt=new DataTransfer();dt.items.add(f);resizeFileEl.files=dt.files;}catch(err){}resizeFileEl.dispatchEvent(new Event("change",{bubbles:true}));}});
+  }
+  updateResizeUI();
+
+  cancelBtn.addEventListener("click",function(){
+    cancelled=true;
+    if(activeVideo)try{activeVideo.pause();}catch(e){}
+    if(activeRecorder&&activeRecorder.state!=="inactive")try{activeRecorder.stop();}catch(e){}
+    setRStatus("✕ Convert বন্ধ করা হয়েছে — আবার চাইলে 1 Click button চাপুন।","err");
+  });
+
+  function resizeImage(file,t,mode){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var c=document.createElement("canvas");c.width=t.W;c.height=t.H;
+        drawFitted(c.getContext("2d"),img,img.naturalWidth,img.naturalHeight,t.W,t.H,mode);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){b?resolve(b):reject(new Error("Image তৈরি হয়নি"));},"image/png");
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("Image পড়া যায়নি"));};
+      img.src=url;
+    });
+  }
+
+  function resizeVideo(file,t,mode){
+    return new Promise(function(resolve,reject){
+      if(typeof MediaRecorder==="undefined"){reject(new Error("এই browser-এ video convert support নেই — Chrome/Edge দিয়ে চেষ্টা করুন"));return;}
+      var url=URL.createObjectURL(file),v=document.createElement("video");
+      activeVideo=v;
+      v.playsInline=true;v.preload="auto";v.src=url;
+      v.onerror=function(){URL.revokeObjectURL(url);reject(new Error("Video পড়া যায়নি — mp4 দিয়ে চেষ্টা করুন"));};
+      v.onloadedmetadata=function(){
+        var canvas=document.createElement("canvas");canvas.width=t.W;canvas.height=t.H;
+        var ctx=canvas.getContext("2d");
+        var stream=canvas.captureStream(30);
+        /* audio: WebAudio destination (no speaker output) with captureStream fallback */
+        var audioCtx=null;
+        try{
+          audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+          var srcNode=audioCtx.createMediaElementSource(v);
+          var dest=audioCtx.createMediaStreamDestination();
+          srcNode.connect(dest);
+          dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
+        }catch(e){
+          try{var vs=v.captureStream?v.captureStream():null;if(vs)vs.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});}catch(e2){}
+          v.muted=true;
+        }
+        var mimes=["video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+        var mime=mimes.filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0]||"";
+        var rec;
+        try{rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:16000000,audioBitsPerSecond:192000});}
+        catch(e){try{rec=new MediaRecorder(stream);}catch(e2){URL.revokeObjectURL(url);reject(new Error("Video recorder চালু হয়নি এই browser-এ"));return;}}
+        activeRecorder=rec;
+        var chunks=[],raf=0;
+        rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+        rec.onstop=function(){
+          cancelAnimationFrame(raf);URL.revokeObjectURL(url);
+          if(audioCtx)try{audioCtx.close();}catch(e){}
+          if(cancelled){reject(new Error("Convert বন্ধ করা হয়েছে"));return;}
+          var type=rec.mimeType||mime||"video/webm";
+          resolve({blob:new Blob(chunks,{type:type}),ext:type.indexOf("mp4")>-1?"mp4":"webm"});
+        };
+        function drawLoop(){
+          if(v.ended||cancelled)return;
+          drawFitted(ctx,v,v.videoWidth||640,v.videoHeight||360,t.W,t.H,mode);
+          var pct=v.duration?Math.min(100,Math.round(v.currentTime/v.duration*100)):0;
+          setRStatus("⏳ WORKING… "+t.W+"×"+t.H+" resize চলছে "+pct+"% ("+v.currentTime.toFixed(1)+"s / "+(v.duration||0).toFixed(1)+"s) — tab বন্ধ করবেন না, শব্দ mute থাকবে।","working");
+          raf=requestAnimationFrame(drawLoop);
+        }
+        v.onended=function(){drawFitted(ctx,v,v.videoWidth||640,v.videoHeight||360,t.W,t.H,mode);setTimeout(function(){if(rec.state!=="inactive")rec.stop();},250);};
+        drawFitted(ctx,v,v.videoWidth||640,v.videoHeight||360,t.W,t.H,mode);
+        rec.start(500);
+        var playPromise=v.play();
+        if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+        drawLoop();
+      };
+    });
+  }
+
+  resizeBtn.addEventListener("click",async function(){
+    var file=currentFile();
+    if(!file){setRStatus("⚠️ আগে এই Resize card-এর আলাদা Upload holder-এ video/image দিন, তারপর resize করুন — main upload লাগবে না।","err");var rh=$("resizeUploadHolder");if(rh)rh.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(converting)return;
+    var t=targetSize(),mode=$("resizeMode").value;
+    converting=true;cancelled=false;
+    resizeBtn.disabled=true;resizeBtn.textContent="⏳ WORKING… resize চলছে";
+    cancelBtn.hidden=false;dlEl.hidden=true;dlEl.style.display="none";
+    try{
+      if(file.type.indexOf("image/")===0){
+        setRStatus("⏳ WORKING… image "+t.W+"×"+t.H+" করা হচ্ছে…","working");
+        var blob=await resizeImage(file,t,mode);
+        offerDownload(blob,baseName(file)+"-"+t.W+"x"+t.H+".png");
+        setRStatus("✅ Convert হয়ে গেছে — auto download হয়নি। নিচের ⬇ Download button click করলেই "+t.W+"×"+t.H+" PNG download হবে। "+(mode==="crop"?"Crop mode-এ ধার কাটা হয়েছে।":"Fit mode-এ মূল ছবি crop হয়নি, পুরো frame আছে।"),"ok");
+      }else if(file.type.indexOf("video/")===0){
+        setRStatus("⏳ WORKING… video convert শুরু হচ্ছে (realtime, high bitrate 16 Mbps)…","working");
+        var out=await resizeVideo(file,t,mode);
+        offerDownload(out.blob,baseName(file)+"-"+t.W+"x"+t.H+"."+out.ext);
+        setRStatus("✅ Convert হয়ে গেছে — auto download হয়নি। নিচের ⬇ Download button click করলেই "+t.W+"×"+t.H+" video ("+out.ext.toUpperCase()+") download হবে। "+(mode==="crop"?"Crop mode-এ ধার কাটা হয়েছে।":"Fit mode-এ মূল frame crop হয়নি।")+(out.ext==="webm"?" WebM হলে YouTube/Facebook-এ upload চলবে; mp4 লাগলে Chrome-এর নতুন version ব্যবহার করুন।":""),"ok");
+      }else{
+        setRStatus("⚠️ শুধু video বা image file resize করা যাবে।","err");
+      }
+    }catch(e){
+      setRStatus("🔴 Resize হয়নি: "+((e&&e.message)||e),"err");
+    }finally{
+      converting=false;activeVideo=null;activeRecorder=null;
+      resizeBtn.disabled=false;updateResizeUI();
+      cancelBtn.hidden=true;
+    }
+  });
+}
+
+/* --- Google Trends tag suggestion (public links only) --- */
+function trendTags(topic,opts){
+  opts=opts||{};
+  var stop={"the":1,"a":1,"an":1,"and":1,"or":1,"of":1,"to":1,"in":1,"for":1,"how":1,"কীভাবে":1,"করে":1,"করার":1,"এর":1,"ও":1,"এবং":1,"থেকে":1,"জন্য":1};
+  var words=String(topic||"").toLowerCase().replace(/[#|]/g," ").split(/[^\p{L}\p{M}\p{N}]+/u).filter(function(w){return w.length>1&&!stop[w];});
+  var tags=[],seen={};
+  function add(tag){tag=String(tag).trim();var k=tag.toLowerCase();if(tag&&!seen[k]&&tags.length<12){seen[k]=1;tags.push(tag);}}
+  if(words.length)add("#"+words.slice(0,3).join(""));
+  words.slice(0,5).forEach(function(w){add("#"+w);});
+  if(words.length>1)add(words.slice(0,3).join(" "));
+  if(opts.channel)add("#"+String(opts.channel).split("|")[0].trim().replace(/\s+/g,""));
+  if(opts.contentType==="short")add("#Shorts");
+  if(opts.country==="BD"||!opts.country){add("#Bangla");add("#Bangladesh");}
+  add("#viral");add("#trending");
+  return tags;
+}
+window.__cvTrendTags=trendTags;
+
+var trendBtn=$("trendBtn");
+if(trendBtn){
+  var lastTags=[];
+  function geo(){var c=$("countrySelect")?$("countrySelect").value:"BD";return (c==="GLOBAL"||c==="EU")?"":c;}
+  function trendsUrl(q){var g=geo();return "https://trends.google.com/trends/explore?"+(g?"geo="+encodeURIComponent(g)+"&":"")+"q="+encodeURIComponent(q);}
+  function setTrendStatus(msg,kind){var n=$("trendNote");n.textContent=msg;n.className="trend-status"+(kind?" "+kind:"");}
+  function buildTags(){
+    var topic=$("trendTopic").value.trim()||(($("title")?$("title").value.trim():"")+" "+($("tags")?$("tags").value.trim():"")).trim();
+    if(!topic){setTrendStatus("⚠️ এখনো হয়নি — আগে Topic/Title লিখুন, অথবা Advanced details-এ title দিন — তারপর tag suggestion বানান।","warn");$("trendTopic").focus();return;}
+    setTrendStatus("⏳ Tag বানানো হচ্ছে…","");
+    lastTags=trendTags(topic,{channel:$("channel")?$("channel").value:"",contentType:$("contentType")?$("contentType").value:"",country:geo()||"GLOBAL"});
+    $("trendTags").innerHTML=lastTags.map(function(tag){
+      var q=tag.replace(/^#/,"");
+      return '<a class="tag-chip" href="'+trendsUrl(q)+'" target="_blank" rel="noopener" title="Google Trends-এ দেখুন: '+q.replace(/"/g,"")+'">📈 '+tag.replace(/</g,"&lt;")+" ↗</a>";
+    }).join("");
+    var g=geo();
+    var explore=$("trendExplore");
+    if(explore){explore.href="https://trends.google.com/trending"+(g?"?geo="+encodeURIComponent(g):"");explore.textContent="🔥 আজকের Trending"+(g?" ("+g+")":"")+" ↗";}
+    var empty=$("trendEmpty");if(empty)empty.hidden=true;
+    setTrendStatus("✅ হয়ে গেছে — "+lastTags.length+"টি tag suggestion তৈরি। যেকোনো tag-এ click করলে Google Trends-এ তার উঠতি/নামতি দেখা যাবে। “Tag copy করুন” চাপলে সব tag একসাথে copy হবে। Publish-এর আগে Trends দেখে 5–8টি সবচেয়ে relevant tag রাখুন।","ok");
+  }
+  trendBtn.addEventListener("click",buildTags);
+  $("trendTopic").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();buildTags();}});
+  $("trendTopic").addEventListener("input",function(){if(!lastTags.length)setTrendStatus("✍️ Topic লেখা হচ্ছে — শেষ হলে “Tag Suggestion বানান” চাপুন, tag এখানেই আসবে।","");});
+  $("trendCopy").addEventListener("click",async function(){
+    if(!lastTags.length)buildTags();
+    if(!lastTags.length)return;
+    try{await navigator.clipboard.writeText(lastTags.join(", "));setTrendStatus("✅ সব tag copy হয়েছে: "+lastTags.join(", "),"ok");}
+    catch(e){setTrendStatus("Tag গুলো: "+lastTags.join(", "),"warn");}
+  });
+  var ctry=$("countrySelect");if(ctry)ctry.addEventListener("change",function(){if(lastTags.length)buildTags();});
+}
+})();
+</script>
+
+
+<script>window.CONTENT_VIABILITY_GOOGLE_CLIENT_ID=window.CONTENT_VIABILITY_GOOGLE_CLIENT_ID||"179104250244-td4272kk11f9gqdugge1tsvd8feucq7t.apps.googleusercontent.com";</script>
+<script>
+/* ===== Account + Credit (UI demo ledger; backend ledger is authoritative) =====
+   Google OAuth: set window.CONTENT_VIABILITY_GOOGLE_CLIENT_ID before this
+   script (or in deploy config) and the real Google button renders; the ID
+   token is sent to backend /api/auth/google for server verification.
+   reCAPTCHA: set window.CONTENT_VIABILITY_RECAPTCHA_SITE_KEY for the real
+   widget; token verified server-side. Until then both are honest
+   placeholders and demo login tests the ledger locally. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var FREE_WEEKLY=100;
+var COSTS={go_check:5,ai_vision_3:20,ai_vision_5:30,resize:10,trends:2};
+var SUPER={"mnafsarsumon@gmail.com":"Sumon — Super Admin","promosibd@gmail.com":"Nil — Super Admin Developer"};
+var AGENTS={"grihosto@gmail.com":"Akash — Agent","jibonjapon.life@gmail.com":"Moni — Agent","bokabaksho.bangla@gmail.com":"Mukta — Agent"};
+var KEY="cv_credit_demo_v1", SKEY="cv_session_token";
+function weekKey(d){d=d||new Date();var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-day);return x.toISOString().slice(0,10);}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
+var state=load(); if(!state.accounts)state.accounts={}; if(!state.current)state.current="";
+function account(email){
+ email=String(email||"").trim().toLowerCase(); if(!email)return null;
+ var a=state.accounts[email];
+ if(!a){a={email:email,free:FREE_WEEKLY,paid:0,week:weekKey(),ledger:[{t:new Date().toISOString(),type:"free_refresh",amount:FREE_WEEKLY,note:"Free weekly credit"}]};state.accounts[email]=a;}
+ if(a.week!==weekKey()){a.week=weekKey();a.free=FREE_WEEKLY;a.ledger.unshift({t:new Date().toISOString(),type:"free_refresh",amount:FREE_WEEKLY,note:"Weekly free credit refresh"});}
+ return a;
+}
+function role(email){return SUPER[email]||AGENTS[email]||"User";}
+function render(msg){
+ var a=state.current?account(state.current):null;
+ $("freeCredit").textContent=a?(SUPER[a.email]?"∞":a.free):FREE_WEEKLY;
+ $("paidCredit").textContent=a?(SUPER[a.email]?"∞":a.paid):0;
+ $("accountRole").textContent=a?role(a.email):"Guest — login হয়নি";
+ $("accountEmail").textContent=a?a.email:"Google login করলে ledger এই account-এ থাকবে";
+ var list=$("ledgerList");
+ if(a&&a.ledger.length){list.innerHTML=a.ledger.slice(0,8).map(function(x){
+   return "<li>"+new Date(x.t).toLocaleString()+" — <b>"+x.type+"</b> "+(x.amount>0?"+":"")+x.amount+" credit · "+String(x.note||"").replace(/</g,"&lt;")+"</li>";}).join("");}
+ else list.innerHTML="<li>এখনো কোনো transaction নেই।</li>";
+ if(msg)$("creditStatus").textContent=msg;
+ save(state);
+}
+function backendBase(){
+ var u=window.CONTENT_VIABILITY_BACKEND_URL||"";
+ return u?u.replace(/\/api\/viability\/ai-vision\/?$/,""):"";
+}
+function consume(action){
+ var cost=COSTS[action]||0;
+ if(!state.current){render("⚠️ Credit কাটার আগে login করুন — Google login live না হলে demo login দিয়ে test করুন। কাজটি আটকানো হয়নি (trial), কিন্তু আসল SaaS-এ login ছাড়া credit-এর কাজ চলবে না।");return true;}
+ var a=account(state.current);
+ if(SUPER[a.email]){a.ledger.unshift({t:new Date().toISOString(),type:"usage",amount:0,note:action+" · super admin unlimited"});render("✅ "+action+" — super admin, credit কাটেনি।");return true;}
+ if(a.free+a.paid<cost){render("🔴 Credit শেষ — "+action+"-এ "+cost+" credit লাগবে, আছে "+(a.free+a.paid)+"। Free credit আগামী সপ্তাহে refresh হবে, অথবা paid plan নিন।");return false;}
+ var fromFree=Math.min(a.free,cost);a.free-=fromFree;a.paid-=(cost-fromFree);
+ a.ledger.unshift({t:new Date().toISOString(),type:"usage",amount:-cost,note:action});
+ render("✅ "+action+" — "+cost+" credit কেটেছে। বাকি free "+a.free+" + paid "+a.paid+"।");
+ /* Backend ledger (authoritative) — fire and forget with session if present */
+ try{
+  var token=localStorage.getItem(SKEY)||"";
+  if(token){fetch(backendBase()+"/api/credit/consume",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+   body:JSON.stringify({action:action,idempotencyKey:action+"-"+Date.now()+"-"+Math.random().toString(36).slice(2)})}).catch(function(){});}
+ }catch(e){}
+ return true;
+}
+window.__cvConsumeCredit=consume; window.__cvCreditCosts=COSTS;
+function guard(id,actionFn){
+ var el=$(id); if(!el)return;
+ el.addEventListener("click",function(e){
+   var action=typeof actionFn==="function"?actionFn():actionFn;
+   if(!consume(action)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+ },true);
+}
+guard("checkBtn","go_check");
+guard("resizeBtn","resize");
+guard("trendBtn","trends");
+guard("aiCheckBtn",function(){return ($("aiFrames")&&$("aiFrames").value==="5")?"ai_vision_5":"ai_vision_3";});
+
+$("demoLoginBtn").addEventListener("click",function(){
+ var email=$("demoEmail").value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("creditStatus").textContent="⚠️ সঠিক Gmail লিখুন — Sumon: mnafsarsumon@gmail.com, Nil: promosibd@gmail.com, agent নিজের Gmail।";return;}
+ if(!$("captchaCheck").checked){$("creditStatus").textContent="⚠️ আগে captcha tick করুন (placeholder)।";$("captchaCheck").focus();return;}
+ state.current=email;account(email);
+ render("✅ Demo login: "+email+" ("+role(email)+")। এটি আসল Google login নয় — ledger test-এর জন্য। আসল login-এ Google OAuth + backend session চলবে।");
+});
+$("googleLoginBtn").addEventListener("click",function(){
+ var cid=window.CONTENT_VIABILITY_GOOGLE_CLIENT_ID||"";
+ if(!cid){$("creditStatus").textContent="🔐 Google login placeholder: live করতে Google Cloud-এ OAuth Client ID বানিয়ে deploy config-এ বসাতে হবে, backend-এ GOOGLE_CLIENT_ID + SESSION_SECRET দিতে হবে। ততদিন demo login দিয়ে ledger test করুন।";return;}
+ $("creditStatus").textContent="Google login চালু হচ্ছে…";if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.prompt();
+});
+/* Real Google Identity Services when a client ID is configured */
+(function initGoogle(){
+ var cid=window.CONTENT_VIABILITY_GOOGLE_CLIENT_ID||""; if(!cid)return;
+ var sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+ sc.onload=function(){
+   if(!window.google||!google.accounts)return;
+   google.accounts.id.initialize({client_id:cid,callback:function(resp){
+     fetch(backendBase()+"/api/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({credential:resp.credential,captchaToken:window.__cvCaptchaToken||""})})
+     .then(function(r){return r.json();}).then(function(d){
+       if(d.sessionToken){try{localStorage.setItem(SKEY,d.sessionToken);}catch(e){}
+         state.current=d.account.email;var a=account(d.account.email);
+         a.free=d.account.freeCredit;a.paid=d.account.paidCredit;
+         render("✅ Google login হয়েছে: "+d.account.email+" ("+d.account.role+")।");}
+       else $("creditStatus").textContent="🔴 Google login হয়নি: "+(d.error||"backend check করুন");
+     }).catch(function(){$("creditStatus").textContent="🔴 Backend connect হয়নি — Google login backend deploy লাগবে।";});
+   }});
+   var slot=$("googleSignInSlot");google.accounts.id.renderButton(slot,{theme:"outline",size:"large",text:"signin_with",width:Math.min(400,slot.clientWidth||400)});
+ };
+ document.head.appendChild(sc);
+})();
+/* Real reCAPTCHA when a site key is configured */
+(function initCaptcha(){
+ var key=window.CONTENT_VIABILITY_RECAPTCHA_SITE_KEY||""; if(!key)return;
+ var box=$("captchaBox"); box.innerHTML='<div class="g-recaptcha" data-sitekey="'+key.replace(/"/g,"")+'" data-callback="__cvCaptchaDone"></div>';
+ window.__cvCaptchaDone=function(token){window.__cvCaptchaToken=token;};
+ var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/api.js";sc.async=true;document.head.appendChild(sc);
+})();
+render();
+})();
+</script>
+
+
+<script>
+/* PWA (web+app): service worker + install prompt. Logo/manifest/icons are
+   same-folder files; on file:// the page still works, install needs https hosting. */
+(function(){
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var deferred=null, btn=document.getElementById('installAppBtn');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    if(btn) btn.classList.add('show');
+  });
+  if(btn) btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; btn.classList.remove('show'); });
+  });
+  window.addEventListener('appinstalled',function(){
+    deferred=null; if(btn) btn.classList.remove('show');
+  });
+})();
+</script>
 </body>
 </html>
