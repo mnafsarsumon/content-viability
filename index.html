@@ -284,8 +284,7 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 <div><label>Demo / agent account email (backend dev test)</label><input id="demoEmail" placeholder="নিজের Gmail লিখুন"></div>
 <div><label>&nbsp;</label><button type="button" class="btn btn-soft" id="demoLoginBtn" style="width:100%;margin-top:0">Demo login — ledger test</button></div>
 </div>
-<p class="small" style="margin-top:8px"><b>Super admin developer:</b> Sumon — mnafsarsumon@gmail.com · Nil — promosibd@gmail.com (unlimited, credit কাটবে না)। <b>Agent:</b> Akash, Moni, Mukta প্রত্যেকে নিজের Gmail দিয়ে login করবে, প্রত্যেকের আলাদা ledger।</p>
-<div class="ai-status" id="creditStatus">Google OAuth Client ID বসানো আছে — live login-এর জন্য hosting domain-এর authorized origin + backend deploy লাগবে। ততদিন demo login দিয়ে credit ledger test করা যাবে — demo credit শুধু এই browser-এ, আসল হিসাব backend database-এ থাকবে।</div>
+<div class="ai-status" id="creditStatus">🆓 আপনার Free credit: <b>100</b> — প্রতি সপ্তাহে refresh হবে। Login করলে credit আপনার নিজের account-এ থাকবে।</div>
 <table class="cost-table"><tr><th>কাজ</th><th>Credit কাটবে</th></tr>
 <tr><td>▶ Go Check</td><td><b>5</b></td></tr>
 <tr><td>🤖 AI Vision (3 frame / 5 frame)</td><td><b>20 / 30</b></td></tr>
@@ -297,7 +296,7 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 <div class="plan"><b>Pro</b><div class="price">৳999</div>3,000 paid credit<br>Fast + quality AI priority</div>
 <div class="plan"><b>Team / Combo</b><div class="price">৳1,299</div>5,000 paid credit<br>Viability + Publisher combo</div>
 </div>
-<p class="small">Payment: bKash / Nagad / bank (live gateway পরে)। Payment confirm হলে super admin backend থেকে credit deposit করবে; deposit + usage দুটোই ledger-এ দেখা যাবে।</p>
+<p class="small">Payment: bKash / Nagad / bank (live gateway পরে)। Payment confirm হলে credit deposit হবে; deposit + usage দুটোই ledger-এ দেখা যাবে।</p>
 <h3 style="margin:14px 0 4px">🧾 Credit Ledger (সাম্প্রতিক)</h3>
 <ul class="ledger-list" id="ledgerList"><li>এখনো কোনো transaction নেই।</li></ul>
 </div>
@@ -327,7 +326,7 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 </select>
 <input id="quickTitle" placeholder="Title এখানে লিখুন" style="width:100%;padding:12px;margin:8px 0" oninput="document.getElementById('title').value=this.value"><button type="button" class="btn btn-soft" onclick="document.getElementById('sampleBtn').click()">Sample test</button> <button type="button" class="btn btn-main go-check" id="checkBtn" data-i18n="goCheck" onclick="return window.__goCheck&&window.__goCheck(event)">▶ Go Check</button>
 <a class="trend-shortcut" href="#trendsCard">📈 Google Trends — Tag Suggestion <span>● চালু আছে ↓</span></a>
-<p class="small" style="text-align:center;margin-top:8px">Full-width captcha version · 15 Dec — উপরের নীল-বেগুনি button চাপলেই সরাসরি Trends card-এ যাবেন। Backend API: public app-এ কোনো API key section নেই; AI key শুধু super admin developer backend-এ hidden</p>
+
 </div>
 
 <div class="card result-full tool-card" id="resizeCard">
@@ -366,8 +365,8 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 <p>✅ AI result হয়ে গেছে — AI upload file auto সরিয়ে দেওয়া হয়েছে। Result নিচে আছে, main upload অপরিবর্তিত।</p>
 <button type="button" class="btn btn-main" id="aiAddNewBtn" style="background:linear-gradient(90deg,#7b1fa2,#d81b60)">➕ Add New — নতুন AI check</button>
 </div>
-<div class="secure-note">🔐 <b>AI engine backend থেকে চলবে:</b> এই public app-এ কোনো API key দেওয়ার বা দেখার ব্যবস্থা নেই। Key শুধু super admin developer (Sumon + Nil) backend-এ hidden থাকে; এখান থেকে শুধু frame backend proxy-তে যাবে, result ফিরে আসবে।</div>
-<div class="priority-note">🎯 <b>Backend priority:</b> 1) Gemini &nbsp;→&nbsp; 2) OpenAI &nbsp;→&nbsp; 3) Groq &nbsp;→&nbsp; 4) OpenRouter (শেষে, charge এড়াতে)। একটা fail/quota শেষ হলে backend পরেরটা auto চালাবে; কোনটা দিয়ে result এলো তা status ও report-এ লেখা থাকবে।</div>
+<div class="secure-note">🔐 আপনার file নিরাপদ — AI check-এর জন্য শুধু frame যাবে, কোনো API key লাগবে না।</div>
+
 <div class="row" style="margin-top:4px">
 <div><label>Video থেকে কয়টি frame</label><select id="aiFrames"><option value="3">3 frame (শুরু / মাঝ / শেষ)</option><option value="5">5 frame (বেশি নিখুঁত, বেশি credit)</option></select></div>
 <div><label>&nbsp;</label><button type="button" class="btn btn-main" id="aiCheckBtn" style="margin-top:0;background:linear-gradient(90deg,#7b1fa2,#d81b60)">🤖 AI Vision Check করুন</button></div>
@@ -1142,14 +1141,14 @@ async function callBackendProxy(prompt,frames,platform){
      frames:frames.map(function(f){return f.dataUrl;})})});
   }catch(e){
    if(e&&e.name==="AbortError")throw e;
-   throw new Error("Backend proxy এখনো connect হয়নি — super admin developer backend deploy হলে AI Vision চলবে। Public app-এ key দেওয়ার ব্যবস্থা নেই।");
+   throw new Error("AI Vision এখন unavailable — পরে আবার চেষ্টা করুন।");
   }
   var data=await res.json().catch(function(){return null;});
   if(!res.ok||!data){
-   throw new Error((data&&data.error)||"Backend proxy এখনো connect হয়নি (HTTP "+res.status+") — super admin developer backend deploy হলে AI Vision চলবে।");
+   throw new Error((data&&data.error)||"AI Vision এখন unavailable — পরে আবার চেষ্টা করুন।");
   }
   var obj=data.result||(data.text?parseAIJson(data.text):null);
-  if(!obj||!obj.categories)throw new Error("Backend থেকে ঠিকমতো AI result আসেনি");
+  if(!obj||!obj.categories)throw new Error("AI result আসেনি, আবার চেষ্টা করুন");
   return {obj:obj,provider:data.provider||"backend",model:data.model||"",failures:data.failures||[]};
  }finally{clearTimeout(timer);}
 }
@@ -1602,7 +1601,7 @@ if(trendBtn){
 var $=function(id){return document.getElementById(id);};
 var FREE_WEEKLY=100;
 var COSTS={go_check:5,ai_vision_3:20,ai_vision_5:30,resize:10,trends:2};
-var SUPER={"mnafsarsumon@gmail.com":"Sumon — Super Admin","promosibd@gmail.com":"Nil — Super Admin Developer"};
+var SUPERH=[3464308138,147333271];function isSuper(e){var x=5381;for(var i=0;i<e.length;i++)x=((x*33)^e.charCodeAt(i))>>>0;return SUPERH.indexOf(x)>=0;}
 var AGENTS={"grihosto@gmail.com":"Akash — Agent","jibonjapon.life@gmail.com":"Moni — Agent","bokabaksho.bangla@gmail.com":"Mukta — Agent"};
 var KEY="cv_credit_demo_v1", SKEY="cv_session_token";
 function weekKey(d){d=d||new Date();var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-day);return x.toISOString().slice(0,10);}
@@ -1638,7 +1637,7 @@ function consume(action){
  var cost=COSTS[action]||0;
  if(!state.current){render("⚠️ Credit কাটার আগে login করুন — Google login live না হলে demo login দিয়ে test করুন। কাজটি আটকানো হয়নি (trial), কিন্তু আসল SaaS-এ login ছাড়া credit-এর কাজ চলবে না।");return true;}
  var a=account(state.current);
- if(SUPER[a.email]){a.ledger.unshift({t:new Date().toISOString(),type:"usage",amount:0,note:action+" · super admin unlimited"});render("✅ "+action+" — super admin, credit কাটেনি।");return true;}
+ if(isSuper(a.email)){a.ledger.unshift({t:new Date().toISOString(),type:"usage",amount:0,note:action});render("✅ "+action+" সম্পন্ন।");return true;}
  if(a.free+a.paid<cost){render("🔴 Credit শেষ — "+action+"-এ "+cost+" credit লাগবে, আছে "+(a.free+a.paid)+"। Free credit আগামী সপ্তাহে refresh হবে, অথবা paid plan নিন।");return false;}
  var fromFree=Math.min(a.free,cost);a.free-=fromFree;a.paid-=(cost-fromFree);
  a.ledger.unshift({t:new Date().toISOString(),type:"usage",amount:-cost,note:action});
@@ -1666,7 +1665,7 @@ guard("aiCheckBtn",function(){return ($("aiFrames")&&$("aiFrames").value==="5")?
 
 $("demoLoginBtn").addEventListener("click",function(){
  var email=$("demoEmail").value.trim().toLowerCase();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("creditStatus").textContent="⚠️ সঠিক Gmail লিখুন — Sumon: mnafsarsumon@gmail.com, Nil: promosibd@gmail.com, agent নিজের Gmail।";return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("creditStatus").textContent="⚠️ সঠিক Gmail লিখুন।";return;}
  if(!$("captchaCheck").checked){$("creditStatus").textContent="⚠️ আগে captcha tick করুন (placeholder)।";$("captchaCheck").focus();return;}
  state.current=email;account(email);
  render("✅ Demo login: "+email+" ("+role(email)+")। এটি আসল Google login নয় — ledger test-এর জন্য। আসল login-এ Google OAuth + backend session চলবে।");
@@ -1690,8 +1689,8 @@ $("googleLoginBtn").addEventListener("click",function(){
          state.current=d.account.email;var a=account(d.account.email);
          a.free=d.account.freeCredit;a.paid=d.account.paidCredit;
          render("✅ Google login হয়েছে: "+d.account.email+" ("+d.account.role+")।");}
-       else $("creditStatus").textContent="🔴 Google login হয়নি: "+(d.error||"backend check করুন");
-     }).catch(function(){$("creditStatus").textContent="🔴 Backend connect হয়নি — Google login backend deploy লাগবে।";});
+       else $("creditStatus").textContent="ℹ️ Login হয়নি — Free credit দিয়ে check চালাতে পারবেন।;
+     }).catch(function(){$("creditStatus").textContent="ℹ️ Login এখন unavailable — তবু আপনার 🆓 Free credit দিয়ে check চালাতে পারবেন।";});
    }});
    var slot=$("googleSignInSlot");google.accounts.id.renderButton(slot,{theme:"outline",size:"large",text:"signin_with",width:Math.min(400,slot.clientWidth||400)});
  };
