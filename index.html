@@ -48,7 +48,12 @@ textarea{min-height:92px;resize:vertical}
 .btn-main{background:linear-gradient(90deg,var(--green),var(--teal));color:#fff;width:100%;font-size:17px;margin-top:16px}
 .btn-soft{background:#eef4ff;color:var(--blue)}
 .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.result{border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:22px;background:#eef4ff;color:var(--blue)}
+.result{border-radius:16px;padding:20px 16px;text-align:center;font-weight:900;font-size:clamp(24px,5vw,34px);line-height:1.3;background:#eef4ff;color:var(--blue)}
+.easy-report{margin-top:14px;border:2px solid var(--line);border-radius:16px;padding:16px;background:#fffdf5;font-size:17px;line-height:1.65;color:#000}
+.easy-report h3{margin:14px 0 6px;font-size:20px}.easy-report h3:first-child{margin-top:0}
+.easy-report ol,.easy-report ul{margin:6px 0;padding-left:24px}.easy-report li{margin:5px 0}
+.easy-verdict{font-size:clamp(22px,5vw,30px);font-weight:900;text-align:center;padding:12px;border-radius:14px;background:#fff8e1}
+.easy-verdict.green{background:#e6f7ec}.easy-verdict.red{background:#fdecec}
 .result.pass{background:#e6f7ec;color:#067a3a;border:2px solid var(--green)}
 .result.alert{background:#fdecec;color:#b71c1c;border:2px solid var(--red)}
 .result.warn{background:#fff8e1;color:#8d6e00;border:2px solid var(--yellow)}
@@ -109,7 +114,7 @@ a.rule-tag:hover,a.rule-tag:focus{background:#ffe0bd;border-color:var(--orange);
 .rule-block p{margin:0 0 6px}
 .rule-block:target{border-color:var(--orange);background:#fff3e6;box-shadow:0 0 0 4px rgba(255,106,0,.35)}
 .rule-back{font-size:13px;font-weight:800;color:var(--blue)}
-pre{white-space:pre-wrap;word-break:break-word;background:#17202a;color:#e8f5e9;border-radius:14px;padding:13px;font-size:13px;line-height:1.55;max-height:320px;overflow:auto}
+pre{white-space:pre-wrap;word-break:break-word;background:#fffdf5;color:#000;border:2px solid var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.65;max-height:520px;overflow:auto;font-family:inherit}
 
 /* Premium smart UI */
 body{background:linear-gradient(180deg,#fff7ef,#eef6ff 55%,#f3efff)}
@@ -377,6 +382,7 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 <p class="hint" data-i18n="resultHint">Category অনুযায়ী image, video, voice, music ও writing-এর অবস্থা।</p>
 <div class="result" id="result" data-i18n="notChecked" data-i18n-guard="initial">Check এখনো হয়নি</div>
 <div class="small" id="resultMeta" style="text-align:center;margin-top:8px;font-weight:700">As of: — · Rules version date: 14/12/2026</div>
+<div id="easyReport"></div>
 <div id="platformResults"></div>
 <div class="ps-list" id="psList"></div>
 <div class="reco" id="recommendation" hidden><div class="reco-head" data-i18n="reco">⭐ Recommendation — আমাদের plus point</div><div class="reco-body" id="recoBody"></div></div>
@@ -718,6 +724,7 @@ function platformEvaluation(ctx){
   // Hashtag বেশি হলে publish-এর সময় কমানো যায় — suggestion only, platform hit নয়।
   // #Shorts tag missing is NOT a platform block: tag video file-এ থাকে না,
   // publish-এর সময় যোগ করা হয়। Suggestion only in runCheck() — no hit here.
+  if(ctx.strictFixes&&ctx.strictFixes.length){all("yellow","এখনো সম্পূর্ণ check হয়নি — "+ctx.strictFixes.map(f=>f.why).join("; ")) ;}
   if(ctx.contentType==="short"){hit("Bilibili","yellow","9:16 Short — Bilibili-তে 16:9 version সুবিধাজনক");}
   if(ctx.contentType==="long"){hit("TikTok","yellow","Long 16:9 — TikTok-এর জন্য 9:16 cut বানান");hit("Instagram","yellow","Long 16:9 — Instagram Reel-এর জন্য 9:16 cut বানান");}
   // Made-for-kids সেটিং upload-এর সময় দেওয়া যায় — suggestion only in runCheck()।
@@ -758,7 +765,7 @@ function runCheck(){
     const esc=t=>t.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     suggestions.push({
       html:"💡 <b>Suggestion:</b> Please use a proper headline like &ldquo;"+esc(exampleHeadline)+"&rdquo; — video file-এ headline না থাকা স্বাভাবিক, তাই এটি Red/NOT ALLOW নয়; publish-এর সময় platform-এ পরিষ্কার, misleading নয় এমন headline/title দিন (100 character-এর মধ্যে)।",
-      text:'Suggestion: Please use a proper headline like "'+exampleHeadline+'" — missing headline is not Red/NOT ALLOW; add a clear, non-misleading headline/title at publish time (within 100 characters).'
+      text:'Suggestion: Please use a proper headline like "'+exampleHeadline+'" — missing headline = check অসম্পূর্ণ, GREEN হবে না; add a clear, non-misleading headline/title at publish time (within 100 characters).'
     });
   }
   if(title.length>100){suggestions.push({html:"💡 <b>Suggestion:</b> Title 100 character-এর বেশি — publish-এর সময় ছোট করে মূল topic সামনে রাখুন। Video file-এ title থাকে না, তাই এটি Red/NOT ALLOW নয়।",text:"Suggestion: Title over 100 characters — shorten at publish time. Not Red/NOT ALLOW."});}
@@ -766,7 +773,7 @@ function runCheck(){
   if(!desc){
     suggestions.push({
       html:"💡 <b>Suggestion:</b> Please use a proper description like &ldquo;আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts&rdquo; — video file-এ description না থাকা স্বাভাবিক, তাই এটি Red/NOT ALLOW নয়; publish-এর সময় platform-এ 2–3 লাইন description + subscribe block + 5–8 hashtag দিন।",
-      text:'Suggestion: Please use a proper description like "আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts" — missing description is not Red/NOT ALLOW; add 2-3 lines + subscribe block + 5-8 hashtags at publish time.'
+      text:'Suggestion: Please use a proper description like "আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts" — missing description = check অসম্পূর্ণ, GREEN হবে না; add 2-3 lines + subscribe block + 5-8 hashtags at publish time.'
     });
   }
   const hashCount=(desc+" "+tags).match(/#[\p{L}\p{N}_]+/gu)?.length||0;
@@ -796,17 +803,27 @@ function runCheck(){
     const esc2=t=>t.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     suggestions.push({
       html:"💡 <b>Suggestion:</b> Publish-এর আগে এই rules confirm করে tick দিন ("+uncheckedRules.length+"টি বাকি) — video file-এ এগুলো থাকে না, তাই tick বাকি থাকা Red/NOT ALLOW নয়: "+uncheckedRules.map(esc2).join("; ")+"। কোনোটা সত্যি না হলে আগে content ঠিক করুন।",
-      text:"Suggestion: Confirm these rules before publish ("+uncheckedRules.length+" unticked) — unticked is not Red/NOT ALLOW: "+uncheckedRules.join("; ")+". If any is not true, fix the content first."
+      text:"Suggestion: Confirm these rules before publish ("+uncheckedRules.length+" unticked) — unticked থাকলে GREEN হবে না: "+uncheckedRules.join("; ")+". If any is not true, fix the content first."
     });
   }
-  if(!document.getElementById("file").files.length){["Image","Video","Voice","Music"].forEach(c=>{if(status[c].level==="green"){status[c].level="yellow";addIssue(status,c,"UNCHECKED — file দেওয়া হয়নি, আপনি বলেছেন নিজের, যাচাই হয়নি","File দিয়ে AI Vision/OCR check করুন, নাহলে YELLOW থাকবে।");}});}
+  /* STRICT (Sumon 21 Dec): যা check হয়নি তা GREEN নয়।
+     Title/description না থাকলে, checklist tick বাকি থাকলে, বা file-এর
+     ভেতর AI Vision/OCR দিয়ে না দেখা হলে overall YELLOW — GREEN PASS নয়। */
+  const strictFixes=[];
+  if(!title)strictFixes.push({why:"Title/headline দেওয়া হয়নি — title ছাড়া clickbait/claim check হয়নি",fix:"পরিষ্কার, সত্যি title লিখুন (100 character-এর মধ্যে), তারপর আবার Go Check করুন।"});
+  if(!desc)strictFixes.push({why:"Description দেওয়া হয়নি — description ছাড়া লেখা সম্পূর্ণ check হয়নি",fix:"2–3 লাইন description লিখুন (বিষয় + Subscribe block + 5–8 hashtag), তারপর আবার Go Check করুন।"});
+  if(uncheckedRules.length)strictFixes.push({why:"Checklist-এর "+uncheckedRules.length+"টি rule এখনো tick/confirm করা হয়নি",fix:"প্রতিটি rule পড়ুন — সত্যি হলে tick দিন, সত্যি না হলে আগে content ঠিক করুন। সব tick না হলে GREEN হবে না।"});
+  const hasFile=document.getElementById("file").files.length>0;
+  if(!hasFile){["Image","Video","Voice","Music"].forEach(c=>{if(status[c].level==="green"){status[c].level="yellow";addIssue(status,c,"UNCHECKED — file দেওয়া হয়নি, আপনি বলেছেন নিজের, যাচাই হয়নি","File দিয়ে AI Vision/OCR check করুন, নাহলে YELLOW থাকবে।");}});strictFixes.push({why:"File দেওয়া হয়নি — image/video/voice/music ভেতরে check হয়নি",fix:"File দিয়ে AI Vision check করুন, নাহলে YELLOW থাকবে।"});}
+  else if(!window.__cvVisionDone){["Image","Video"].forEach(c=>{if(status[c].level==="green"){status[c].level="yellow";addIssue(status,c,"UNCHECKED — file আছে, কিন্তু ভেতরের frame/লেখা (AI Vision/OCR) এখনো দেখা হয়নি","AI Vision Check চালান — frame ও ভেতরের লেখা দেখা না হলে GREEN হবে না।");}});strictFixes.push({why:"File-এর ভেতর এখনো দেখা হয়নি — AI Vision/OCR check বাকি",fix:"উপরের AI Vision Check চালান, তারপর আবার Go Check করুন।"});}
+  if(strictFixes.length){if(status.Writing.level==="green")status.Writing.level="yellow";strictFixes.forEach(f=>addIssue(status,"Writing",f.why,f.fix));}
   const levels=cats.map(c=>status[c].level);
   const overall=levels.includes("red")?"red":levels.includes("yellow")?"yellow":"green";
   const result=$("result");
   $("resultMeta").textContent="As of: "+asOf+" · Rules version date: "+rulesVersionDate+((window.__cvLocale)?" · Language: "+window.__cvLocale.lang+" · Country/Region: "+window.__cvLocale.countryLabel:"");
-  if(overall==="green"){result.className="result pass";result.textContent="🟢 GREEN PASS — Publish plan অনুযায়ী এগোন";}
-  else if(overall==="yellow"){result.className="result warn";result.textContent="🟡 YELLOW — Licence/disclosure আবার check করুন";}
-  else{result.className="result alert";result.textContent="🔴 RED ALERT — Fix না করে publish নয়";}
+  if(overall==="green"){result.className="result pass";result.textContent="🟢 GREEN PASS — Publish করা যাবে";}
+  else if(overall==="yellow"){result.className="result warn";result.textContent="🟡 YELLOW — এখনো Publish নয়, আগে নিচের কাজগুলো ঠিক করুন";}
+  else{result.className="result alert";result.textContent="🔴 RED — Publish করবেন না, আগে ঠিক করুন";}
   const issues=cats.flatMap(c=>status[c].issues.map(i=>({cat:c,...i})));
   $("psList").innerHTML=cats.map(c=>{
     const l=status[c].level;
@@ -831,7 +848,7 @@ function runCheck(){
   const platforms=selectedPlatform==="All"?"All (YouTube, Facebook, TikTok, Instagram, Bilibili)":selectedPlatform+" (শুধু এই platform-এর result)";
   const src={}; cats.forEach(c=>src[c]=$(srcMap[c]).value);
   const unchecked=[...document.querySelectorAll("#rules input")].filter(cb=>!cb.checked).map(cb=>cb.parentElement.textContent.trim());
-  const platEval=platformEvaluation({status,title,desc,tags,hashCount,usesAI,aiDisclosure:$("aiDisclosure").value,contentType:$("contentType").value,audience:$("audience").value,unchecked,src,clickbait:clickbait.test(title+" "+desc+" "+tags),healthClaim:/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc),hasShortsTag:/#shorts/i.test(title+" "+desc+" "+tags)});
+  const platEval=platformEvaluation({status,title,desc,tags,hashCount,usesAI,aiDisclosure:$("aiDisclosure").value,contentType:$("contentType").value,audience:$("audience").value,unchecked,src,clickbait:clickbait.test(title+" "+desc+" "+tags),strictFixes,healthClaim:/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc),hasShortsTag:/#shorts/i.test(title+" "+desc+" "+tags)});
   const allowText=l=>l==="green"?"🟢 ALLOW":l==="yellow"?"🟡 ALLOW WITH FIX":"🔴 NOT ALLOW";
   $("platformResults").innerHTML=(selectedPlatform==="All"
     ?"<h3 style='margin:14px 0 4px'>🌐 Platform অনুযায়ী পাশাপাশি result</h3><p class='small' style='margin:0'>একই content এক platform-এ allow, আরেকটায় not allow হতে পারে — পার্থক্য নিচে।</p>"
@@ -839,7 +856,35 @@ function runCheck(){
     +"<div class='platform-grid"+(shownPlatforms.length===1?" single":"")+"'>"+
     shownPlatforms.map(n=>{const e=platEval[n];const sel=selectedPlatform===n?" selected":"";
       return `<div class="platform-card platform-${n}${sel}"><div class="platform-head"><span>${PLATFORMS[n].icon} ${n}${sel?" ★ selected":""}</span><span class="pill ${e.level}">${allowText(e.level)}</span></div><div class="platform-body"><div class="allow ${e.level}">${allowText(e.level)}</div>${e.reasons.length?"<ul>"+[...new Set(e.reasons)].map(r=>`<li>${reasonHTML(n,r)}</li>`).join("")+"</ul>":"✅ এই platform-এর tagged rules অনুযায়ী problem পাওয়া যায়নি।"}<div class="rule-tags">${PLATFORMS[n].rules.map(chipHTML).join("")}</div></div></div>`;}).join("")+"</div>";
-  lastReport=[
+  /* সহজ Report — বড় verdict, কেন, কী ঠিক করবেন (numbered), platform list */
+  const escH=t=>String(t).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const whyList=issues.length?issues.map(i=>"["+i.cat+"] "+i.problem):["সব layer check হয়েছে, কোনো problem পাওয়া যায়নি।"];
+  const fixList=issues.length?[...new Set(issues.map(i=>i.fix))]:["কিছু ঠিক করার নেই — publish plan অনুযায়ী publish করুন, শেষে platform-এর নিজের check দেখুন।"];
+  const platLines=shownPlatforms.map(n=>n+": "+allowText(platEval[n].level));
+  $("easyReport").innerHTML='<div class="easy-report"><div class="easy-verdict '+overall+'">'+escH(result.textContent)+'</div>'
+    +'<h3>❓ কেন এই result?</h3><ul>'+whyList.map(w=>'<li>'+escH(w)+'</li>').join("")+'</ul>'
+    +'<h3>🛠 এখন কী ঠিক করবেন?</h3><ol>'+fixList.map(f=>'<li>'+escH(f)+'</li>').join("")+'</ol>'
+    +'<h3>🌐 Platform অনুযায়ী</h3><ul>'+platLines.map(x=>'<li>'+escH(x)+'</li>').join("")+'</ul>'
+    +'<p class="small">মনে রাখুন: GREEN মানে আমাদের সব check pass — YouTube/Facebook নিশ্চিত allow করবেই এমন guarantee নয়। Publish-এর আগে platform-এর নিজের check দেখুন।</p></div>';
+  const easyReportText=[
+    "📋 সহজ Report — Content Viability",
+    "",
+    result.textContent,
+    "",
+    "❓ কেন এই result?",
+    ...whyList.map(w=>"- "+w),
+    "",
+    "🛠 এখন কী ঠিক করবেন?",
+    ...fixList.map((f,i)=>(i+1)+". "+f),
+    "",
+    "🌐 Platform অনুযায়ী:",
+    ...platLines.map(x=>"- "+x),
+    "",
+    "মনে রাখুন: GREEN মানে আমাদের সব check pass — platform নিশ্চিত allow করবেই এমন guarantee নয়।",
+    "",
+    "— বিস্তারিত তথ্য —"
+  ];
+  lastReport=[...easyReportText,
     "CONTENT VIABILITY REPORT",
     "As of: "+asOf,
     "Check timestamp (ISO): "+checkedAt.toISOString(),
@@ -1173,7 +1218,7 @@ btn.addEventListener("click",async function(){
   var note=document.createElement("div");note.className="priority-note";note.textContent="🎯"+trail+" Priority: Gemini → OpenAI → Groq → OpenRouter।";
   var aiRes=$("aiResult");if(aiRes)aiRes.insertBefore(note,aiRes.firstChild);
   var repEl=$("report");if(repEl&&repEl.textContent)repEl.textContent+="\nAI provider trail:"+trail;
-  setStatus((overall==="green"?"✅ AI Vision Check শেষ — GREEN PASS।":overall==="yellow"?"🟡 AI Vision Check শেষ — হলুদ block গুলো দেখুন।":"🔴 AI Vision Check শেষ — RED block fix না করে publish নয়।")+trail,overall==="red"?"err":overall==="yellow"?"working":"ok");
+  window.__cvVisionDone=true;setStatus((overall==="green"?"✅ AI Vision Check শেষ — GREEN PASS।":overall==="yellow"?"🟡 AI Vision Check শেষ — হলুদ block গুলো দেখুন।":"🔴 AI Vision Check শেষ — RED block fix না করে publish নয়।")+trail,overall==="red"?"err":overall==="yellow"?"working":"ok");
   if(usedAIUpload){if(window.__cvShowAIAddNew)window.__cvShowAIAddNew();}
   else if(window.__cvShowAddNew)window.__cvShowAddNew();
   $("aiResult").scrollIntoView({behavior:"smooth",block:"start"});
