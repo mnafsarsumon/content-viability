@@ -49,11 +49,24 @@ textarea{min-height:92px;resize:vertical}
 .btn-soft{background:#eef4ff;color:var(--blue)}
 .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .result{border-radius:16px;padding:20px 16px;text-align:center;font-weight:900;font-size:clamp(24px,5vw,34px);line-height:1.3;background:#eef4ff;color:var(--blue)}
-.easy-report{margin-top:14px;border:2px solid var(--line);border-radius:16px;padding:16px;background:#fffdf5;font-size:17px;line-height:1.65;color:#000}
-.easy-report h3{margin:14px 0 6px;font-size:20px}.easy-report h3:first-child{margin-top:0}
-.easy-report ol,.easy-report ul{margin:6px 0;padding-left:24px}.easy-report li{margin:5px 0}
-.easy-verdict{font-size:clamp(22px,5vw,30px);font-weight:900;text-align:center;padding:12px;border-radius:14px;background:#fff8e1}
-.easy-verdict.green{background:#e6f7ec}.easy-verdict.red{background:#fdecec}
+.easy-report{margin-top:14px;border:3px solid #0e7490;border-radius:18px;padding:0;overflow:hidden;background:#fff;font-size:17px;line-height:1.6;color:#000;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.med-head{background:linear-gradient(90deg,#0e7490,#0891b2,#0d9488);color:#fff;text-align:center;padding:16px 12px}
+.med-head h3{margin:0;font-size:clamp(22px,5vw,30px);color:#fff}.med-head p{margin:4px 0 0;font-weight:700}
+.med-body{padding:14px}
+.med-info{width:100%;border-collapse:collapse;margin:10px 0;background:#f0f9ff}
+.med-info td{border:1px solid #bae6fd;padding:9px 11px;vertical-align:top}.med-info td:first-child{font-weight:900;width:34%;background:#e0f2fe}
+.med-table-wrap{overflow-x:auto;margin:12px 0}
+.med-table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
+.med-table th{background:#164e63;color:#fff;padding:11px;text-align:left}
+.med-table td{border:1px solid #cbd5e1;padding:11px;vertical-align:top}
+.med-table tr.green td{background:#f0fdf4}.med-table tr.yellow td{background:#fffbeb}.med-table tr.red td{background:#fef2f2}
+.med-status{font-weight:900;white-space:nowrap}.med-status.green{color:#067a3a}.med-status.yellow{color:#92400e}.med-status.red{color:#b71c1c}
+.med-doctor{border:3px solid #0d9488;border-radius:16px;padding:14px;margin:14px 0;background:#f0fdfa}
+.med-doctor.yellow{border-color:#f59e0b;background:#fffbeb}.med-doctor.red{border-color:#ef4444;background:#fef2f2}
+.med-doctor h3{margin:0 0 8px}.easy-report ol,.easy-report ul{margin:6px 0;padding-left:24px}.easy-report li{margin:5px 0}
+.med-foot{border-top:2px dashed #94a3b8;padding:12px 14px;background:#f8fafc;font-size:15px}
+.easy-verdict{font-size:clamp(22px,5vw,30px);font-weight:900;text-align:center;padding:14px;border-radius:14px;background:#fff8e1;margin:12px 0}
+.easy-verdict.green{background:#dcfce7;color:#067a3a}.easy-verdict.yellow{background:#fef3c7;color:#92400e}.easy-verdict.red{background:#fee2e2;color:#b71c1c}
 .result.pass{background:#e6f7ec;color:#067a3a;border:2px solid var(--green)}
 .result.alert{background:#fdecec;color:#b71c1c;border:2px solid var(--red)}
 .result.warn{background:#fff8e1;color:#8d6e00;border:2px solid var(--yellow)}
@@ -852,24 +865,67 @@ function runCheck(){
   const whyList=issues.length?issues.map(i=>"["+i.cat+"] "+i.problem):["সব layer check হয়েছে, কোনো problem পাওয়া যায়নি।"];
   const fixList=issues.length?[...new Set(issues.map(i=>i.fix))]:["কিছু ঠিক করার নেই — publish plan অনুযায়ী publish করুন, শেষে platform-এর নিজের check দেখুন।"];
   const platLines=shownPlatforms.map(n=>n+": "+allowText(platEval[n].level));
-  $("easyReport").innerHTML='<div class="easy-report"><div class="easy-verdict '+overall+'">'+escH(result.textContent)+'</div>'
+  const catBn={Image:"🖼 ছবি / Thumbnail",Video:"🎬 Video",Voice:"🎙 Voice / কণ্ঠ",Music:"🎵 Music / গান",Writing:"✍ লেখা / Title"};
+  const normalRange={Image:"নিজের / licensed, misleading নয়",Video:"নিজের / licensed, reused নয়",Voice:"নিজের / অনুমতি / licensed AI",Music:"নিজের / licensed, proof আছে",Writing:"সত্যি title, clickbait/claim নেই"};
+  const resultBn=l=>l==="green"?"✅ স্বাভাবিক (Normal)":l==="yellow"?"🟡 সতর্ক — check বাকি":"🔴 অস্বাভাবিক — সমস্যা";
+  const statusBn=l=>l==="green"?"🟢 PASS":l==="yellow"?"🟡 FIX লাগবে":"🔴 FAIL";
+  const medRows=cats.map(c=>{const l=status[c].level;const note=status[c].issues.length?status[c].issues.map(i=>i.problem).join(" "):"কোনো problem পাওয়া যায়নি।";
+    return '<tr class="'+l+'"><td><b>'+escH(catBn[c])+'</b></td><td>'+escH(resultBn(l))+'<br><span class="small">'+escH(note)+'</span></td><td>'+escH(normalRange[c])+'</td><td class="med-status '+l+'">'+statusBn(l)+'</td></tr>';}).join("");
+  const platRows=shownPlatforms.map(n=>{const l=platEval[n].level;
+    return '<tr class="'+l+'"><td><b>'+escH(n)+'</b></td><td>'+escH(allowText(l))+'</td><td>Platform rules অনুযায়ী allow</td><td class="med-status '+l+'">'+statusBn(l)+'</td></tr>';}).join("");
+  const doctorSummary=overall==="green"?"সব test স্বাভাবিক। Publish করা যাবে — শেষে platform-এর নিজের check দেখে নিন।":
+    overall==="yellow"?"এখনো publish নয়। কিছু test অসম্পূর্ণ/সতর্ক আছে — নিচের কাজগুলো শেষ করে আবার check করুন।":
+    "Publish করবেন না। লাল test গুলো আগে ঠিক করুন, তারপর আবার check করুন।";
+  $("easyReport").innerHTML='<div class="easy-report">'
+    +'<div class="med-head"><h3>🩺 Content Test Report</h3><p>Content Viability · Product of promosibd</p></div>'
+    +'<div class="med-body">'
+    +'<table class="med-info">'
+    +'<tr><td>📄 Content / File</td><td>'+escH(fileMeta)+'</td></tr>'
+    +'<tr><td>🏷 Title</td><td>'+escH(title||"— দেওয়া হয়নি")+'</td></tr>'
+    +'<tr><td>📺 Channel</td><td>'+escH($("channel").value.trim()||"—")+'</td></tr>'
+    +'<tr><td>🌐 Platform</td><td>'+escH(platforms)+'</td></tr>'
+    +'<tr><td>🕐 Report-এর সময়</td><td>'+escH(asOf)+'</td></tr>'
+    +'<tr><td>📏 Rules version</td><td>'+escH(rulesVersionDate)+'</td></tr>'
+    +'</table>'
+    +'<div class="easy-verdict '+overall+'">'+escH(result.textContent)+'</div>'
+    +'<h3>🧪 Test Result — কোনটা কেমন</h3>'
+    +'<div class="med-table-wrap"><table class="med-table"><thead><tr><th>Test-এর নাম</th><th>Result</th><th>স্বাভাবিক (Normal) হওয়ার কথা</th><th>Status</th></tr></thead><tbody>'+medRows+'</tbody></table></div>'
+    +'<h3>🌐 Platform Test</h3>'
+    +'<div class="med-table-wrap"><table class="med-table"><thead><tr><th>Platform</th><th>Result</th><th>স্বাভাবিক (Normal)</th><th>Status</th></tr></thead><tbody>'+platRows+'</tbody></table></div>'
+    +'<div class="med-doctor '+overall+'"><h3>👨‍⚕️ Doctor-এর মতামত (সারসংক্ষেপ)</h3><p><b>'+escH(doctorSummary)+'</b></p>'
     +'<h3>❓ কেন এই result?</h3><ul>'+whyList.map(w=>'<li>'+escH(w)+'</li>').join("")+'</ul>'
-    +'<h3>🛠 এখন কী ঠিক করবেন?</h3><ol>'+fixList.map(f=>'<li>'+escH(f)+'</li>').join("")+'</ol>'
-    +'<h3>🌐 Platform অনুযায়ী</h3><ul>'+platLines.map(x=>'<li>'+escH(x)+'</li>').join("")+'</ul>'
-    +'<p class="small">মনে রাখুন: GREEN মানে আমাদের সব check pass — YouTube/Facebook নিশ্চিত allow করবেই এমন guarantee নয়। Publish-এর আগে platform-এর নিজের check দেখুন।</p></div>';
+    +'<h3>💊 এখন কী করবেন? (পরামর্শ)</h3><ol>'+fixList.map(f=>'<li>'+escH(f)+'</li>').join("")+'</ol></div>'
+    +'</div>'
+    +'<div class="med-foot">মনে রাখুন: GREEN মানে আমাদের সব check pass — YouTube/Facebook নিশ্চিত allow করবেই এমন guarantee নয়। Publish-এর আগে platform-এর নিজের check দেখুন।</div>'
+    +'</div>';
   const easyReportText=[
-    "📋 সহজ Report — Content Viability",
-    "",
+    "🩺 CONTENT TEST REPORT — Content Viability",
+    "Product of promosibd",
+    "--------------------------------",
+    "Content / File : "+fileMeta,
+    "Title          : "+(title||"— দেওয়া হয়নি"),
+    "Channel        : "+($("channel").value.trim()||"—"),
+    "Platform       : "+platforms,
+    "Report-এর সময় : "+asOf,
+    "Rules version  : "+rulesVersionDate,
+    "--------------------------------",
     result.textContent,
+    "",
+    "🧪 TEST RESULT",
+    "Test-এর নাম | Result | স্বাভাবিক (Normal) | Status",
+    ...cats.map(c=>catBn[c]+" | "+resultBn(status[c].level)+" | "+normalRange[c]+" | "+statusBn(status[c].level)),
+    "",
+    "🌐 PLATFORM TEST",
+    ...shownPlatforms.map(n=>n+" | "+allowText(platEval[n].level)+" | "+statusBn(platEval[n].level)),
+    "",
+    "👨‍⚕️ DOCTOR-এর মতামত (সারসংক্ষেপ)",
+    doctorSummary,
     "",
     "❓ কেন এই result?",
     ...whyList.map(w=>"- "+w),
     "",
-    "🛠 এখন কী ঠিক করবেন?",
+    "💊 এখন কী করবেন? (পরামর্শ)",
     ...fixList.map((f,i)=>(i+1)+". "+f),
-    "",
-    "🌐 Platform অনুযায়ী:",
-    ...platLines.map(x=>"- "+x),
     "",
     "মনে রাখুন: GREEN মানে আমাদের সব check pass — platform নিশ্চিত allow করবেই এমন guarantee নয়।",
     "",
@@ -1018,14 +1074,14 @@ async function fallbackTry(queue,tryFn,onFail){
  var err=new Error("সব provider fail করেছে — "+failures.map(function(f){return f.provider+": "+f.error;}).join(" | "));
  err.failures=failures;throw err;
 }
-window.__viabilityAI={parseAIJson:parseAIJson,buildPrompt:buildPrompt,CATS:CATS,AI_PRIORITY:AI_PRIORITY,fallbackTry:fallbackTry,BACKEND_PROXY_URL:"/api/viability/ai-vision"};
+window.__viabilityAI={parseAIJson:parseAIJson,buildPrompt:buildPrompt,CATS:CATS,AI_PRIORITY:AI_PRIORITY,fallbackTry:fallbackTry,BACKEND_PROXY_URL:"https://promosibd-api.promosibd.workers.dev/api/viability/ai-vision"};
 
 var $=function(id){return document.getElementById(id);};
 var statusEl=$("aiStatus"),btn=$("aiCheckBtn"); if(!btn||!statusEl)return;
 /* Backend proxy placeholder — deploy backend same-origin at this path,
    or set window.CONTENT_VIABILITY_BACKEND_URL before this script runs.
    No key is ever read, stored or sent by this public app. */
-var BACKEND_PROXY_URL=window.CONTENT_VIABILITY_BACKEND_URL||"/api/viability/ai-vision";
+var BACKEND_PROXY_URL=window.CONTENT_VIABILITY_BACKEND_URL||"https://promosibd-api.promosibd.workers.dev/api/viability/ai-vision";
 /* One-time cleanup: delete any keys the old public version saved in
    this browser, so no key remains on the user side. Values are never
    read for use or displayed. */
@@ -1133,11 +1189,11 @@ async function callBackendProxy(prompt,frames,platform){
      frames:frames.map(function(f){return f.dataUrl;})})});
   }catch(e){
    if(e&&e.name==="AbortError")throw e;
-   throw new Error("AI Vision এখন unavailable — পরে আবার চেষ্টা করুন।");
+   throw new Error("AI Vision backend-এ পৌঁছানো যাচ্ছে না — normal check চলবে, AI layer YELLOW থাকবে।");
   }
   var data=await res.json().catch(function(){return null;});
   if(!res.ok||!data){
-   throw new Error((data&&data.error)||"AI Vision এখন unavailable — পরে আবার চেষ্টা করুন।");
+   throw new Error((data&&data.error)||("AI Vision backend এখনো চালু হয়নি (server "+res.status+") — normal check চলবে, AI layer YELLOW থাকবে।"));
   }
   var obj=data.result||(data.text?parseAIJson(data.text):null);
   if(!obj||!obj.categories)throw new Error("AI result আসেনি, আবার চেষ্টা করুন");
@@ -1607,11 +1663,11 @@ function account(email){
  if(a.week!==weekKey()){a.week=weekKey();a.free=FREE_WEEKLY;a.ledger.unshift({t:new Date().toISOString(),type:"free_refresh",amount:FREE_WEEKLY,note:"Weekly free credit refresh"});}
  return a;
 }
-function role(email){return SUPER[email]||AGENTS[email]||"User";}
+function role(email){return isSuper(email)?"Super Admin":AGENTS[email]||"User";}
 function render(msg){
  var a=state.current?account(state.current):null;
- $("freeCredit").textContent=a?(SUPER[a.email]?"∞":a.free):FREE_WEEKLY;
- $("paidCredit").textContent=a?(SUPER[a.email]?"∞":a.paid):0;
+ $("freeCredit").textContent=a?(isSuper(a.email)?"∞":a.free):FREE_WEEKLY;
+ $("paidCredit").textContent=a?(isSuper(a.email)?"∞":a.paid):0;
  $("accountRole").textContent=a?role(a.email):"Guest — login হয়নি";
  $("accountEmail").textContent=a?a.email:"Google login করলে ledger এই account-এ থাকবে";
  var list=$("ledgerList");
@@ -1674,7 +1730,7 @@ $("googleLoginBtn").addEventListener("click",function(){
          state.current=d.account.email;var a=account(d.account.email);
          a.free=d.account.freeCredit;a.paid=d.account.paidCredit;
          render("✅ Google login হয়েছে: "+d.account.email+" ("+d.account.role+")।");}
-       else $("creditStatus").textContent="ℹ️ Login হয়নি — Free credit দিয়ে check চালাতে পারবেন।;
+       else $("creditStatus").textContent="ℹ️ Login হয়নি — Free credit দিয়ে check চালাতে পারবেন।";
      }).catch(function(){$("creditStatus").textContent="ℹ️ Login এখন unavailable — তবু আপনার 🆓 Free credit দিয়ে check চালাতে পারবেন।";});
    }});
    var slot=$("googleSignInSlot");google.accounts.id.renderButton(slot,{theme:"outline",size:"large",text:"signin_with",width:Math.min(400,slot.clientWidth||400)});
