@@ -320,7 +320,7 @@ details.fold[open]>summary{margin-bottom:14px;border-color:var(--orange)}
 <option value="Bilibili">📺 Bilibili</option>
 <option value="Instagram">📸 Instagram</option>
 </select>
-<button type="button" class="btn btn-main go-check" id="checkBtn" data-i18n="goCheck" onclick="return window.__goCheck&&window.__goCheck(event)">▶ Go Check</button>
+<input id="quickTitle" placeholder="Title এখানে লিখুন" style="width:100%;padding:12px;margin:8px 0" oninput="document.getElementById('title').value=this.value"><button type="button" class="btn btn-soft" onclick="document.getElementById('sampleBtn').click()">Sample test</button> <button type="button" class="btn btn-main go-check" id="checkBtn" data-i18n="goCheck" onclick="return window.__goCheck&&window.__goCheck(event)">▶ Go Check</button>
 <a class="trend-shortcut" href="#trendsCard">📈 Google Trends — Tag Suggestion <span>● চালু আছে ↓</span></a>
 <p class="small" style="text-align:center;margin-top:8px">Full-width captcha version · 15 Dec — উপরের নীল-বেগুনি button চাপলেই সরাসরি Trends card-এ যাবেন। Backend API: public app-এ কোনো API key section নেই; AI key শুধু super admin developer backend-এ hidden</p>
 </div>
@@ -735,6 +735,9 @@ function formatAsOf(date){
   return v.day+"/"+v.month+"/"+v.year+" - "+v.hour+":"+v.minute+" "+String(v.dayPeriod||"").toUpperCase()+" (Asia/Dhaka)";
 }
 function runCheck(){
+  const _t=document.getElementById("title").value.trim(), _f=document.getElementById("file");
+  if(!_t && !(_f&&_f.files&&_f.files.length)){const r=document.getElementById("result");r.className="result alert";r.textContent="🔴 BLOCKED — আগে file বা title দিন, খালি check-এ GREEN হবে না";r.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  try{let c=parseInt(localStorage.getItem("cvFreeCredit")||"100");c=Math.max(0,c-5);localStorage.setItem("cvFreeCredit",c);const fc=document.getElementById("freeCredit");if(fc)fc.textContent=c;const ll=document.getElementById("ledgerList");if(ll){if(ll.textContent.includes("কোনো transaction নেই"))ll.innerHTML="";ll.innerHTML="<li>Go Check −5 credit · balance "+c+" · "+new Date().toLocaleString()+"</li>"+ll.innerHTML;}}catch(e){}
   const checkedAt=new Date(), asOf=formatAsOf(checkedAt), rulesVersionDate=$("rulesVersion").textContent.trim();
   const title=$("title").value.trim(), desc=$("description").value.trim(), tags=$("tags").value.trim();
   const status={}; cats.forEach(c=>status[c]={level:"green",issues:[]});
@@ -745,7 +748,7 @@ function runCheck(){
     if(s.level!=="green")addIssue(status,c,s.msg,s.fix);
   });
   // Writing checks
-  const clickbait=/(100% guarantee|guaranteed income|secret trick|you won't believe|shocking truth|free money|একদম ফ্রি টাকা|গ্যারান্টি)/i;
+  const clickbait=/(100%|guarantee|guaranteed|secret|shocking|you won't believe|free money|cure|দূর করার|দূর করুন|সারিয়ে|নিরাময়|গ্যারান্টি|কেউ জানে না|একদম ফ্রি|মাত্র \d+ দিনে|like না দিলে|comment করলেই|prize)/i;
   const suggestions=[];
   if(!title){
     const channelName=$("channel").value.trim();
@@ -759,7 +762,7 @@ function runCheck(){
     });
   }
   if(title.length>100){suggestions.push({html:"💡 <b>Suggestion:</b> Title 100 character-এর বেশি — publish-এর সময় ছোট করে মূল topic সামনে রাখুন। Video file-এ title থাকে না, তাই এটি Red/NOT ALLOW নয়।",text:"Suggestion: Title over 100 characters — shorten at publish time. Not Red/NOT ALLOW."});}
-  if(clickbait.test(title+" "+desc)){status.Writing.level="red";addIssue(status,"Writing","Clickbait / misleading claim সন্দেহ","Guarantee/secret/shocking ধরনের দাবি বাদ দিয়ে সত্যি, যাচাই করা wording ব্যবহার করুন।");}
+  if(clickbait.test(title+" "+desc+" "+tags)){status.Writing.level="red";addIssue(status,"Writing","Clickbait / misleading claim সন্দেহ","Guarantee/secret/shocking ধরনের দাবি বাদ দিয়ে সত্যি, যাচাই করা wording ব্যবহার করুন।");}
   if(!desc){
     suggestions.push({
       html:"💡 <b>Suggestion:</b> Please use a proper description like &ldquo;আজকের ভিডিওতে [বিষয়ের নাম] সহজভাবে দেখানো হয়েছে। ভালো লাগলে Subscribe করুন, Like/Comment/Share করুন। #Bangla #Shorts&rdquo; — video file-এ description না থাকা স্বাভাবিক, তাই এটি Red/NOT ALLOW নয়; publish-এর সময় platform-এ 2–3 লাইন description + subscribe block + 5–8 hashtag দিন।",
@@ -796,6 +799,7 @@ function runCheck(){
       text:"Suggestion: Confirm these rules before publish ("+uncheckedRules.length+" unticked) — unticked is not Red/NOT ALLOW: "+uncheckedRules.join("; ")+". If any is not true, fix the content first."
     });
   }
+  if(!document.getElementById("file").files.length){["Image","Video","Voice","Music"].forEach(c=>{if(status[c].level==="green"){status[c].level="yellow";addIssue(status,c,"UNCHECKED — file দেওয়া হয়নি, আপনি বলেছেন নিজের, যাচাই হয়নি","File দিয়ে AI Vision/OCR check করুন, নাহলে YELLOW থাকবে।");}});}
   const levels=cats.map(c=>status[c].level);
   const overall=levels.includes("red")?"red":levels.includes("yellow")?"yellow":"green";
   const result=$("result");
@@ -827,7 +831,7 @@ function runCheck(){
   const platforms=selectedPlatform==="All"?"All (YouTube, Facebook, TikTok, Instagram, Bilibili)":selectedPlatform+" (শুধু এই platform-এর result)";
   const src={}; cats.forEach(c=>src[c]=$(srcMap[c]).value);
   const unchecked=[...document.querySelectorAll("#rules input")].filter(cb=>!cb.checked).map(cb=>cb.parentElement.textContent.trim());
-  const platEval=platformEvaluation({status,title,desc,tags,hashCount,usesAI,aiDisclosure:$("aiDisclosure").value,contentType:$("contentType").value,audience:$("audience").value,unchecked,src,clickbait:clickbait.test(title+" "+desc),healthClaim:/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc),hasShortsTag:/#shorts/i.test(title+" "+desc+" "+tags)});
+  const platEval=platformEvaluation({status,title,desc,tags,hashCount,usesAI,aiDisclosure:$("aiDisclosure").value,contentType:$("contentType").value,audience:$("audience").value,unchecked,src,clickbait:clickbait.test(title+" "+desc+" "+tags),healthClaim:/(খুশকি|dandruff|medical|রোগ|চিকিৎসা|health|cure|ওষুধ)/i.test(title+" "+desc),hasShortsTag:/#shorts/i.test(title+" "+desc+" "+tags)});
   const allowText=l=>l==="green"?"🟢 ALLOW":l==="yellow"?"🟡 ALLOW WITH FIX":"🔴 NOT ALLOW";
   $("platformResults").innerHTML=(selectedPlatform==="All"
     ?"<h3 style='margin:14px 0 4px'>🌐 Platform অনুযায়ী পাশাপাশি result</h3><p class='small' style='margin:0'>একই content এক platform-এ allow, আরেকটায় not allow হতে পারে — পার্থক্য নিচে।</p>"
